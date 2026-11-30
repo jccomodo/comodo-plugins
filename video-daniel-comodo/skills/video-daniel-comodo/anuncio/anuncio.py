@@ -45,8 +45,7 @@ def cmd_novo(a):
     copiar_base(a.pasta, a.video)
     shutil.copy(os.path.join(MOD, "overlay_mods.js"), a.pasta)
     transcrever(os.path.join(a.pasta, "src.mp4"), a.pasta); overlay(a.pasta)
-    print("\nPróximo: corrigir grafias no palavras.json; REELS -> render reels. STORY -> escrever overlay_mods.js (exemplo = Visita Marcada),"
-          " ajustar KIN e sons no build_story_b.py, overlay, frames, render story.")
+    print("\nPróximo: corrigir grafias no palavras.json; depois rodar o render (REELS, o único formato de anúncio).")
 
 def cmd_reaproveitar(a):
     old = a.antigo
