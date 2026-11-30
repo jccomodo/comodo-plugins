@@ -1,6 +1,6 @@
 ---
 name: video-daniel-comodo
-description: Gera vídeos com o clone de IA do Daniel (Cômodo) em três formatos — A horizontal 16:9 (vídeo principal do YouTube, estúdio Podcast Horizontal), B vertical 9:16 (Podcast Vertical, celular) e C tela dividida (método C: animações em cima, Daniel embaixo, legenda em pílula laranja na emenda). Narração com a voz dele na ElevenLabs (voz padrão ou voz nova, ex.: DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS REELS e STORY estilo B com copy animada e cartões), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "estilo B", "STORY/REELS"), "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", mesmo sem dizer "skill".
+description: Gera vídeos com o clone de IA do Daniel (Cômodo) em três formatos — A horizontal 16:9 (vídeo principal do YouTube, estúdio Podcast Horizontal), B vertical 9:16 (Podcast Vertical, celular) e C tela dividida (método C: animações em cima, Daniel embaixo, legenda em pílula laranja na emenda). Narração com a voz dele na ElevenLabs (voz padrão ou voz nova, ex.: DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS REELS e STORY estilo B com copy animada e cartões), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "estilo B", "STORY/REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", mesmo sem dizer "skill".
 ---
 
 # Vídeos do clone do Daniel (ElevenLabs + HeyGen)
@@ -170,6 +170,36 @@ python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit story
 - O render então zera a voz no trecho, põe um pi de 1 kHz no mesmo volume da fala, uma tarja preta 210×104 seguindo os lábios quadro a quadro e troca a legenda por `m***a`.
 - Ajuste fino: `--a 16.29 --b 16.84` (segundos). Pi encostando na palavra anterior → aumente `--a` uns 0,04 s; sílaba escapando → diminua.
 - Confira com uma folha de quadros do trecho e ouvindo; o validador confere tarja em todos os quadros do pi.
+
+## 9. Fluxo do ClickUp (só com comando) — anúncios e postagens
+**Nunca roda sozinho.** Só começa quando a pessoa dá o comando (`/clone-clickup` ou "roda o fluxo do clone no ClickUp"). Sem teto de créditos do clone; o comando já vale como OK para gastar a narração (ElevenLabs). **O vídeo na HeyGen só é gerado depois que a pessoa aprova o áudio.**
+
+Dois modos: **teste** (padrão; só lê o ClickUp e o Drive e mostra o que faria, não escreve em lugar nenhum, não gasta nada) e **real** (só se a pessoa disser "real" ou "pode rodar de verdade"; na 1ª vez, mostre o relatório do teste e peça o "sim" antes de escrever).
+
+Onde está tudo (ClickUp, workspace da Cômodo; só estas duas listas, YouTube fora por enquanto):
+| | Anúncios | Postagens |
+|---|---|---|
+| Lista ClickUp | `901325286367` | `901325291639` |
+| Pasta do Drive | "1. Criativos" `15zPvUAbID_eDzi-1vwUDkOcUws8zTrZS` | "1. Instagram" `1aVwpe3-FUk4L0SdWNkIY1yAQNgUoBzdA` |
+| Status de entrada | exatamente `gravar` | exatamente `gravar` |
+| Status ao entregar | `validação - edição` | `validação - arte` |
+| Pasta e arquivos | `CMD224 <título>` com `CMD224 - STORY.mp4`, `- REELS`, `- FEED` | `CMD149 <título sem "Postagem ">` com `CMD149.mp4` e `CMD149_capa.png` |
+
+Passos (os cálculos de número e nomes são do `fluxo/fluxo.py`, não de cabeça):
+1. **Achar tarefas.** `clickup_filter_tasks` com `list_ids` das duas listas, `statuses: ["gravar"]`, `subtasks: false`. Para cada uma, `clickup_get_task_comments`: se houver **qualquer** comentário com link (Drive, YouTube, http), a tarefa **não é tocada**. `python fluxo/fluxo.py elegivel --status gravar --comentarios COM.json` confirma. Tarefa em edição ou validação não entra mesmo sem link.
+2. **Roteiro** = descrição da tarefa (`clickup_get_task` com `include: ["description"]`). Se estiver vazia, não é elegível: avise. Siga o texto, só ajuste pontuação para pausas.
+3. **Número.** Junte os nomes de **todas** as tarefas da lista (`include_closed: true`, percorra todas as páginas, `has_more`) e das subpastas da pasta do Drive (`search_files` com `parentId`), grave num JSON e rode `python fluxo/fluxo.py proximo --lista anuncios|posts ENTRADA.json`. Se ClickUp e Drive não baterem, o script avisa: pergunte antes de numerar. Anúncios e posts são **sequências separadas** (os dois já usaram os mesmos números antigos). Se a tarefa já tem `[CMDxxx]`, mantenha o número.
+4. **Nomes.** `python fluxo/fluxo.py nomes --lista ... --cmd N --tarefa "<nome da tarefa>"` devolve o novo nome da tarefa, da pasta e dos arquivos.
+5. **Modo teste termina aqui:** mostre, por tarefa, a lista, o status, a descrição resumida, o número e os nomes que usaria, e as ignoradas com o motivo. Nada escrito.
+6. **Modo real:** (a) renomeia a tarefa; (b) narra (`narrar.js --voz ...`, voz padrão `A`; a `DAN` só se a pessoa pedir) e **comenta na tarefa** o áudio para aprovação, marcado `[clone-ia]`; (c) espera a aprovação; (d) HeyGen formato B (passo 4); (e) anúncio: edição estilo B (passo 6), STORY → aprovação → REELS → FEED; post: B ou C; (f) validador; (g) cria a pasta no Drive e sobe os arquivos com os nomes padrão; (h) comenta o link da pasta na tarefa; (i) muda o status. Para o ClickUp use `clickup_update_task` e `clickup_create_task_comment`; para o Drive, `create_file` (pasta, depois arquivos).
+7. **Fechamento:** créditos usados (ElevenLabs em caracteres, HeyGen antes e depois com `get_current_user`).
+
+Regras:
+- Nunca mexa em tarefa fora de `gravar`, nem em tarefa com comentário de link.
+- Não renomeie nem apague pastas que já existem no Drive: só crie pasta nova e arquivos.
+- Pasta do Drive sem "CMD<número>" (ex.: "Ads Parceiros") não conta e não se mexe.
+- Número com decimal (CMD147.2, CMD192.v1.2) conta como o inteiro.
+- Tarefa Postagens com status `old` e número solto (ex.: "[CMD204] ... old") não conta.
 
 ## O que não fazer (já reprovado)
 - Fundo verde/chroma para recortar o Daniel. Cenário novo = look feito na HeyGen (Look Studio), nunca recorte.

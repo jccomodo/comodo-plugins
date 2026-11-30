@@ -1,7 +1,7 @@
 {
   "name": "video-daniel-comodo",
-  "version": "1.2.0",
-  "description": "Vídeos com o clone de IA do Daniel: formatos A horizontal, B vertical e C tela dividida; vozes ElevenLabs selecionáveis (--voz), HeyGen Avatar 6 Turbo, edição de anúncio (REELS e STORY estilo B), reaproveitar edição com voz nova e censura de palavrão.",
+  "version": "1.3.0",
+  "description": "Vídeos com o clone de IA do Daniel: formatos A horizontal, B vertical e C tela dividida; vozes ElevenLabs selecionáveis (--voz), HeyGen Avatar 6 Turbo, edição de anúncio (REELS e STORY estilo B), reaproveitar edição com voz nova e censura de palavrão, fluxo ClickUp com comando (/clone-clickup).",
   "author": {
     "name": "Cômodo"
   },
