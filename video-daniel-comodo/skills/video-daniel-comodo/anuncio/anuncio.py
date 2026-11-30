@@ -7,7 +7,8 @@ Nada aqui gasta crédito. Comandos (PASTA = pasta de edição do anúncio, ex.: 
                                          transcreve e grava tmap.json (tempos antigos -> novos)
   overlay PASTA                          remonta overlay.html (overlay_head + overlay_mods.js + overlay_tail)
   frames PASTA                           renderiza o overlay do STORY (frames2_content / frames2_mask), 6 processos
-  render PASTA story|reels               gera legendas/sons/filtro e o MP4 (saida_STORY.mp4 / saida_REELS.mp4)
+  render PASTA [reels|story]             gera legendas/sons/filtro e o MP4. Sem formato = REELS, a base do anúncio
+                                         (saida_REELS.mp4, confere a margem de segurança); story = desdobramento estilo B
   censura PASTA --palavra merda [--formato story|reels] [--a T --b T]
                                          acha a palavra, mede o pi pelo volume da voz e a boca no vídeo JÁ renderizado,
                                          grava censura.json. Depois rode o render de novo.
@@ -136,7 +137,7 @@ x = sp.add_parser("novo"); x.add_argument("video"); x.add_argument("pasta"); x.s
 x = sp.add_parser("reaproveitar"); x.add_argument("antigo"); x.add_argument("video"); x.add_argument("pasta"); x.set_defaults(f=cmd_reaproveitar)
 x = sp.add_parser("overlay"); x.add_argument("pasta"); x.set_defaults(f=cmd_overlay)
 x = sp.add_parser("frames"); x.add_argument("pasta"); x.set_defaults(f=cmd_frames)
-x = sp.add_parser("render"); x.add_argument("pasta"); x.add_argument("formato", choices=["story", "reels"]); x.set_defaults(f=cmd_render)
+x = sp.add_parser("render"); x.add_argument("pasta"); x.add_argument("formato", nargs="?", default="reels", choices=["story", "reels"]); x.set_defaults(f=cmd_render)
 x = sp.add_parser("censura"); x.add_argument("pasta"); x.add_argument("--palavra", required=True); x.add_argument("--formato", default="story", choices=["story", "reels"])
 x.add_argument("--a", type=float); x.add_argument("--b", type=float); x.add_argument("--ocorrencia", type=int, default=1); x.set_defaults(f=cmd_censura)
 a = ap.parse_args(); a.pasta = os.path.abspath(a.pasta); a.f(a)

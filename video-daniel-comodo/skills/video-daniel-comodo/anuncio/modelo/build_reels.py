@@ -100,12 +100,12 @@ for grp in chunks:
 for k in range(len(runs) - 1):
     if runs[k + 1][0] - runs[k][1] < 0.30 or runs[k][1] > runs[k + 1][0]: runs[k][1] = runs[k + 1][0]
 if runs and runs[-1][1] > KIN[0][0]: runs[-1][1] = KIN[0][0]
-ev = []; fs = int(round(CAP_EM * LD.K))
+ev = []; fs = int(round(CAP_EM * LD.K)); PILLS = []
 for s0, s1, grp in runs:
     toks = [disp(k) for k in grp]; text = " ".join(toks); l, r_, _ = LD.ink(FONTS, text, "sb")
     pw = (r_ - l) * CAP_EM + 64; yb = PILL_FULL
     x_origin = LD.CX - ((r_ - l) * CAP_EM) / 2.0 - l * CAP_EM; pos = 0
-    x_left = int(LD.CX - pw / 2); tstart = [max(words[k]["s"], s0 + 0.04) - 0.05 for k in grp]
+    x_left = int(LD.CX - pw / 2); PILLS.append((x_left, yb, x_left + pw, yb + PH)); tstart = [max(words[k]["s"], s0 + 0.04) - 0.05 for k in grp]
     for j in range(len(grp)):
         pre = " ".join(toks[:j + 1]); lp, rp, _ = LD.ink(FONTS, pre, "sb"); wj = (rp - lp) * CAP_EM + 64
         a0 = (s0 - 0.02) if j == 0 else tstart[j] - 0.02; a1 = s1 if j == len(grp) - 1 else tstart[j + 1] - 0.02
@@ -123,6 +123,17 @@ l3, r3, _ = LD.ink(FONTS, "aqui embaixo", "b")
 ev += line_ev("clica no", "b", 66, XL, bbase - 0.82 * em_b, CTA_T["clica"], FN_B, TXT)
 ev += line_ev("botão", "k", em_b, XL, bbase, CTA_T["botão"], FN_K, r"&H2B32E5&")
 ev += line_ev("aqui embaixo", "b", 62, XL + BW - (r3 - l3) * 62, bbase + 0.22 * em_b + 40, CTA_T["aqui"], FN_B, TXT)
+
+# ---------- margem de segurança do REELS de ADS (margem_A_reels_ads.png): verde x64-1015, y301-1161 + degrau até y1265 só para x64-922 ----------
+def _dentro(x0, y0, x1, y1):
+    if x0 < 64 or x1 > 1015 or y0 < 301: return False
+    return y1 <= 1161 or (y1 <= 1265 and x1 <= 922)
+_cta = [("clica no", "b", 66, XL, bbase - 0.82 * em_b), ("botão", "k", em_b, XL, bbase), ("aqui embaixo", "b", 62, XL + BW - (r3 - l3) * 62, bbase + 0.22 * em_b + 40)]
+_rects = [("pílula", *p) for p in PILLS]
+for nome, kind, em, x, base in _cta:
+    l_, r_x, _ = LD.ink(FONTS, nome, kind); _rects.append((nome, x, base - 0.74 * em, x + (r_x - l_) * em, base + 0.26 * em))
+_fora = [(n, [round(v) for v in r]) for n, *r in _rects if not _dentro(*r)]
+print("margem REELS (x64-1015, y301-1161; degrau y1265 até x922):", "OK, tudo dentro" if not _fora else "FORA: %s" % _fora[:4])
 ev.sort(key=lambda e: (e[0], e[2]))
 hdr = """[Script Info]
 ScriptType: v4.00+

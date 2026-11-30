@@ -38,7 +38,7 @@ Quando a pessoa acabou de instalar o plugin, pede para "começar", "instalar" ou
 Pasta do teste: `Comodo-Videos-Daniel/teste-inicial`. Se algo falhar, explique em uma frase e diga a próxima ação; não despeje erro técnico.
 
 ## Novo vídeo guiado (comando /novo-video)
-Para quem não quer montar prompt. Pergunte, com opções: **modelo** (Vertical, Horizontal, Tela dividida, Anúncio STORY estilo B, Anúncio REELS), **voz** (A ou DAN) e **roteiro** (a pessoa cola o texto, ou diz o tema e você escreve e ela aprova; YouTube segue `references/ESTRUTURA_ROTEIRO_YOUTUBE.md`). Depois siga a ordem fixa do topo, pedindo OK dos custos e esperando o "aprovada" do áudio.
+Para quem não quer montar prompt. Pergunte, com opções: **modelo** (Vertical, Horizontal, Tela dividida, Anúncio REELS (base do anúncio), Anúncio STORY estilo B), **voz** (A ou DAN) e **roteiro** (a pessoa cola o texto, ou diz o tema e você escreve e ela aprova; YouTube segue `references/ESTRUTURA_ROTEIRO_YOUTUBE.md`). Depois siga a ordem fixa do topo, pedindo OK dos custos e esperando o "aprovada" do áudio.
 
 ## Os três formatos
 
@@ -153,16 +153,17 @@ O B pode estar em qualquer pasta: aponte o `preparar` direto para o MP4 dele (el
 Parte do vídeo **B vertical** da HeyGen. Motor em `<pasta desta skill>/anuncio/` (modelo pronto = anúncio "Visita Marcada 1"). Cada anúncio tem uma pasta de edição (ex.: `<anuncio>/edit`).
 ```
 python "<pasta desta skill>/anuncio/anuncio.py" novo VIDEO_B.mp4 PASTA/edit
-python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit reels           (REELS simples: pílula vermelha, zooms, CTA)
+python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit                  (REELS: a base do anúncio; é o padrão)
 python "<pasta desta skill>/anuncio/anuncio.py" overlay PASTA/edit                 (depois de escrever o overlay_mods.js)
 python "<pasta desta skill>/anuncio/anuncio.py" frames PASTA/edit                  (renderiza copy + cartões, ~3 min)
-python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit story           (STORY estilo B)
+python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit story           (STORY estilo B, depois do REELS aprovado)
 ```
 - **novo** copia o modelo, transcreve (`palavras.json`) e monta o overlay de exemplo. Corrija grafias no `palavras.json` (nomes, "Cômodo").
-- **REELS simples**: só `render reels`. Legenda de ADS em pílula vermelha `#E5322B` (y 1066), dois zooms ×1,166 trocando no início de frase, CTA final escurecendo + "clica no / **botão** / aqui embaixo" (as palavras que o Daniel fala), áudio −19,5 LUFS.
-- **STORY estilo B**: copy cinética `kin()` (palavras grandes entrando com a fala) e cartões de vidro `mod()` com ícones, contadores e fluxos, no `overlay_mods.js` (use o do Visita Marcada como modelo). No `build_story_b.py` ajuste só os blocos `>>> DO ANÚNCIO <<<`: `KIN` = os mesmos intervalos dos `kin()` (ali a pílula some) e os tempos dos sons (pop em número/ícone, whoosh em entrada de copy/cartão). Pílula em y 1425; margem do STORY x 64–1015 / y 285–1634. Estilo B nunca leva banco de vídeo nem 3D.
-- Ordem de entrega dos ADS: STORY → aprovação → REELS → FEED.
-- Saída: `saida_STORY.mp4` / `saida_REELS.mp4` na pasta de edição; copie para a pasta do anúncio com nome claro (ex.: `Visita Marcada 1 - STORY (estilo B).mp4`).
+- **A base do anúncio é o REELS.** Todo anúncio começa por ele: `render` (sem formato) gera `saida_REELS.mp4`. Legenda de ADS em pílula vermelha `#E5322B` (y 1066), dois zooms ×1,166 trocando no início de frase, CTA final escurecendo + "clica no / **botão** / aqui embaixo" (as palavras que o Daniel fala), áudio −19,5 LUFS.
+- **Margem de segurança do REELS** (`margem_A_reels_ads.png`): verde x 64–1015 e y 301–1161, mais um degrau até y 1265 só para x 64–922 (embaixo à direita fica livre, é a interface do Reels). Tudo que não é o vídeo (legenda, CTA) fica dentro do verde. O build confere sozinho e imprime "margem REELS ... OK, tudo dentro"; se imprimir FORA, ajuste antes de entregar. Cartões e copy do estilo B não cabem no REELS (a boca do Daniel fica em y ≈ 800): são do STORY.
+- **STORY estilo B** (desdobramento do REELS aprovado): copy cinética `kin()` (palavras grandes entrando com a fala) e cartões de vidro `mod()` com ícones, contadores e fluxos, no `overlay_mods.js` (use o do Visita Marcada como modelo). No `build_story_b.py` ajuste só os blocos `>>> DO ANÚNCIO <<<`: `KIN` = os mesmos intervalos dos `kin()` (ali a pílula some) e os tempos dos sons (pop em número/ícone, whoosh em entrada de copy/cartão). Pílula em y 1425; margem do STORY x 64–1015 / y 285–1634. Estilo B nunca leva banco de vídeo nem 3D.
+- **Ordem de entrega dos ADS: REELS (base) → aprovação → STORY → FEED.** O STORY e o FEED saem do REELS aprovado, com o mesmo roteiro e a mesma edição.
+- Saída: `saida_REELS.mp4` / `saida_STORY.mp4` na pasta de edição; copie para a pasta do anúncio com nome claro (ex.: `Visita Marcada 1 - REELS.mp4`).
 
 ## 7. Refazer com voz nova reaproveitando a edição (0 crédito na edição)
 Mesmo roteiro, narração nova (outra voz ou outro take) → vídeo B novo na HeyGen → reaplica a edição pronta:
@@ -199,7 +200,7 @@ Onde está tudo (ClickUp, workspace da Cômodo; só estas duas listas, YouTube f
 | Pasta do Drive | "1. Criativos" `15zPvUAbID_eDzi-1vwUDkOcUws8zTrZS` | "1. Instagram" `1aVwpe3-FUk4L0SdWNkIY1yAQNgUoBzdA` |
 | Status de entrada | exatamente `gravar` | exatamente `gravar` |
 | Status ao entregar | `validação - edição` | `validação - arte` |
-| Pasta e arquivos | `CMD224 <título>` com `CMD224 - STORY.mp4`, `- REELS`, `- FEED` | `CMD149 <título sem "Postagem ">` com `CMD149.mp4` e `CMD149_capa.png` |
+| Pasta e arquivos | `CMD224 <título>` com `CMD224 - REELS.mp4` (base), `- STORY`, `- FEED` | `CMD149 <título sem "Postagem ">` com `CMD149.mp4` e `CMD149_capa.png` |
 
 Passos (os cálculos de número e nomes são do `fluxo/fluxo.py`, não de cabeça):
 1. **Achar tarefas.** `clickup_filter_tasks` com `list_ids` das duas listas, `statuses: ["gravar"]`, `subtasks: false`. Para cada uma, `clickup_get_task_comments`: se houver **qualquer** comentário com link (Drive, YouTube, http), a tarefa **não é tocada**. `python fluxo/fluxo.py elegivel --status gravar --comentarios COM.json` confirma. Tarefa em edição ou validação não entra mesmo sem link.

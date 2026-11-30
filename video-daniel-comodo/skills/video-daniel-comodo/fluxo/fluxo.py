@@ -49,8 +49,8 @@ def cmd_nomes(a):
     r = {"tarefa": f"[CMD{n}] {corpo}"}
     if a.lista == "anuncios":
         pasta = corpo
-        r.update(pasta_drive=f"CMD{n} {pasta}", arquivos=[f"CMD{n} - STORY.mp4", f"CMD{n} - REELS.mp4", f"CMD{n} - FEED.mp4"],
-                 ordem_de_entrega="STORY -> aprovação -> REELS -> FEED", status_apos_entrega="validação - edição")
+        r.update(pasta_drive=f"CMD{n} {pasta}", arquivos=[f"CMD{n} - REELS.mp4", f"CMD{n} - STORY.mp4", f"CMD{n} - FEED.mp4"],
+                 ordem_de_entrega="REELS (base) -> aprovação -> STORY -> FEED", status_apos_entrega="validação - edição")
     else:
         pasta = re.sub(r"^Postagem\s+", "", corpo, flags=re.I)
         r.update(pasta_drive=f"CMD{n} {pasta}", arquivos=[f"CMD{n}.mp4", f"CMD{n}_capa.png"], status_apos_entrega="validação - arte")
