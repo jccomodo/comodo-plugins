@@ -1,6 +1,6 @@
 // Narração com a voz do Daniel (ElevenLabs).
 // Vozes no .env: ELEVENLABS_VOICE_<NOME> (+ opcional _MODEL_<NOME> e _SETTINGS_<NOME>; sem eles usa os da A).
-//   --voz A (padrão, "Daniel v4")   --voz DAN (voz nova, testada no Visita Marcada 1)   --voz QUALQUER = ELEVENLABS_VOICE_QUALQUER
+//   --voz DAN (padrão: a voz usada em todos os vídeos)   --voz QUALQUER = ELEVENLABS_VOICE_QUALQUER
 //
 // Roteiro inteiro (um MP3 por "## CENA ..."; sem cabeçalhos = um MP3 só):
 //   node narrar.js ROTEIRO.txt --saida PASTA [--style 0.5] [--stability 0.35] [--pular 1,2] [--so 3]
@@ -21,7 +21,7 @@ for (const l of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
   const m = l.match(/^\uFEFF?([A-Z0-9_]+)=(.*)$/);
   if (m) env[m[1]] = m[2].trim().replace(/^"|"$/g, '');
 }
-const _vi = process.argv.indexOf('--voz'), VZ = (_vi > 0 ? process.argv[_vi + 1] : 'A').toUpperCase();
+const _vi = process.argv.indexOf('--voz'), VZ = (_vi > 0 ? process.argv[_vi + 1] : 'DAN').toUpperCase();
 const key = env.ELEVENLABS_API_KEY, voice = env['ELEVENLABS_VOICE_' + VZ], model = env['ELEVENLABS_MODEL_' + VZ] || env.ELEVENLABS_MODEL_A;
 if (!key || !voice || !model) { console.error('faltam ELEVENLABS_API_KEY / _VOICE_' + VZ + ' / _MODEL_A no .env'); process.exit(1); }
 

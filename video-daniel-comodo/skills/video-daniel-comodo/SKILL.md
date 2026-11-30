@@ -1,6 +1,6 @@
 ---
 name: video-daniel-comodo
-description: Gera vídeos com o clone de IA do Daniel (Cômodo) em três formatos — A horizontal 16:9 (vídeo principal do YouTube, estúdio Podcast Horizontal), B vertical 9:16 (Podcast Vertical, celular) e C tela dividida (método C: animações em cima, Daniel embaixo, legenda em pílula laranja na emenda). Narração com a voz dele na ElevenLabs (voz padrão ou voz nova, ex.: DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS, só no formato REELS), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", primeira vez, "instalar", "começar", "vídeo de teste", "o clone já está funcionando?", mesmo sem dizer "skill".
+description: Gera vídeos com o clone de IA do Daniel (Cômodo) em três formatos — A horizontal 16:9 (vídeo principal do YouTube, estúdio Podcast Horizontal), B vertical 9:16 (Podcast Vertical, celular) e C tela dividida (método C: animações em cima, Daniel embaixo, legenda em pílula laranja na emenda). Narração com a voz dele na ElevenLabs (sempre a voz DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS, só no formato REELS), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", primeira vez, "instalar", "começar", "vídeo de teste", "o clone já está funcionando?", mesmo sem dizer "skill".
 ---
 
 # Vídeos do clone do Daniel (ElevenLabs + HeyGen)
@@ -13,7 +13,7 @@ Ordem fixa: **texto → narração → aprovação do áudio → vídeo → conf
 | Passo | Comando / ferramenta | Gasta? |
 |---|---|---|
 | 1. Texto | roteiro.txt (passo 1) | — |
-| 2. Voz | `node scripts/narrar.js roteiro.txt --saida PASTA/audio --voz A\|DAN` (passo 2) | ElevenLabs ≈ 1 crédito/caractere → **pedir OK** |
+| 2. Voz | `node scripts/narrar.js roteiro.txt --saida PASTA/audio --voz DAN` (passo 2; a voz é sempre a DAN) | ElevenLabs ≈ 1 crédito/caractere → **pedir OK** |
 | 3. Aprovação do áudio | mandar o MP3 para ouvir | — |
 | 4. Vídeo | HeyGen look A ou B (passo 4) + `scripts/baixar_video.py` | HeyGen ≈ 20 créditos/min → **pedir OK** |
 | 5a. Edição YouTube/Shorts | formato C (passo 5) ou corte simples | 0 |
@@ -38,7 +38,7 @@ Quando a pessoa acabou de instalar o plugin, pede para "começar", "instalar" ou
 Pasta do teste: `Comodo-Videos-Daniel/teste-inicial`. Se algo falhar, explique em uma frase e diga a próxima ação; não despeje erro técnico.
 
 ## Novo vídeo guiado (comando /novo-video)
-Para quem não quer montar prompt. Pergunte, com opções: **modelo** (Vertical, Horizontal, Tela dividida, Anúncio REELS), **voz** (A ou DAN) e **roteiro** (a pessoa cola o texto, ou diz o tema e você escreve e ela aprova; YouTube segue `references/ESTRUTURA_ROTEIRO_YOUTUBE.md`). Depois siga a ordem fixa do topo, pedindo OK dos custos e esperando o "aprovada" do áudio.
+Para quem não quer montar prompt. Pergunte, com opções: **modelo** (Vertical, Horizontal, Tela dividida, Anúncio REELS), **roteiro** (a voz é sempre a DAN, não pergunte) e **roteiro** (a pessoa cola o texto, ou diz o tema e você escreve e ela aprova; YouTube segue `references/ESTRUTURA_ROTEIRO_YOUTUBE.md`). Depois siga a ordem fixa do topo, pedindo OK dos custos e esperando o "aprovada" do áudio.
 
 ## Os três formatos
 
@@ -58,7 +58,7 @@ Python: no Windows `python` (ou `py`), no Mac `python3`.
 ## 0. Preparar o computador (só na 1ª vez)
 1. Windows: `powershell -ExecutionPolicy Bypass -File "<pasta desta skill>\setup.ps1"`. Mac: `bash "<pasta desta skill>/setup.sh"`.
 2. Se avisar FALTA INSTALAR, peça para a pessoa instalar o que faltou e rode de novo.
-3. Se avisar FALTA A CHAVE: abra o `.env` para a pessoa (Windows `notepad "%USERPROFILE%\Comodo-Videos-Daniel\.env"`; Mac `open -e ~/Comodo-Videos-Daniel/.env`) e peça para colar as chaves **da Cômodo** (ElevenLabs, id da voz "Daniel v4", HeyGen) e salvar. **Nunca** peça chave no chat, nunca leia, imprima ou copie os valores do `.env`.
+3. Se avisar FALTA A CHAVE: abra o `.env` para a pessoa (Windows `notepad "%USERPROFILE%\Comodo-Videos-Daniel\.env"`; Mac `open -e ~/Comodo-Videos-Daniel/.env`) e peça para colar as chaves **da Cômodo** (ElevenLabs, id da voz DAN, HeyGen) e salvar. **Nunca** peça chave no chat, nunca leia, imprima ou copie os valores do `.env`.
 4. Conector da HeyGen: precisa estar conectado no Claude (Personalização → Conectores → HeyGen) **na conta da Cômodo**, com login feito pela própria pessoa. Confira com `get_current_user`; se a conta não for a da Cômodo, pare e avise.
 5. O setup também instala o que o formato C usa (`faster-whisper playwright pillow numpy` + `python -m playwright install chromium`, ≈ 300 MB na 1ª vez). Se tudo já estiver instalado, pule o setup.
 6. Windows: rode os scripts com `$env:PYTHONIOENCODING='utf-8'` no PowerShell para os acentos aparecerem certos no console.
@@ -72,14 +72,13 @@ Python: no Windows `python` (ou `py`), no Mac `python3`.
 ## 2. Narração (ElevenLabs — pedir OK do custo antes)
 Custo ≈ 1 crédito ElevenLabs por caractere: diga o total antes de gerar.
 ```
-node "<pasta desta skill>/scripts/narrar.js" ROTEIRO.txt --saida PASTA/audio --style 0.5 [--voz DAN]
+node "<pasta desta skill>/scripts/narrar.js" ROTEIRO.txt --saida PASTA/audio --style 0.5 [--voz DAN]   (DAN já é o padrão)
 ```
-**Vozes** (cada uma é uma linha `ELEVENLABS_VOICE_<NOME>=id` no `.env`; `_MODEL_<NOME>`/`_SETTINGS_<NOME>` são opcionais, sem eles valem os da A):
+**Vozes** (cada uma é uma linha `ELEVENLABS_VOICE_<NOME>=id` no `.env`; `_MODEL_<NOME>`/`_SETTINGS_<NOME>` são opcionais, sem eles valem os de `ELEVENLABS_MODEL_A`/`ELEVENLABS_SETTINGS_A`):
 | `--voz` | Voz | Quando |
 |---|---|---|
-| `A` (padrão) | "Daniel v4" | tudo, até a pessoa trocar o padrão |
-| `DAN` | voz nova do Dan (testada no anúncio Visita Marcada 1, 27/11/2026) | quando pedirem "a voz nova" |
-| outro nome | qualquer voz que a pessoa acrescentar | testes de voz |
+| `DAN` (padrão e única voz dos vídeos) | voz do Dan | todos os vídeos e todos os prompts |
+| outro nome | só se a pessoa pedir um teste de voz | testes de voz |
 Voz nova: crie a linha vazia `ELEVENLABS_VOICE_<NOME>=` no `.env`, abra o arquivo para a pessoa colar o id e salvar (nunca peça o id no chat nem leia o `.env`). O script mostra só o nome da variável, nunca o id.
 - Com `## CENA` → um MP3 por cena (`--so 3` refaz só a cena 3; `--pular 1,2`). Sem cabeçalhos → `narracao.mp3`.
 - Ajustes aprovados:
@@ -203,7 +202,7 @@ Passos (os cálculos de número e nomes são do `fluxo/fluxo.py`, não de cabeç
 3. **Número.** Junte os nomes de **todas** as tarefas da lista (`include_closed: true`, percorra todas as páginas, `has_more`) e das subpastas da pasta do Drive (`search_files` com `parentId`), grave num JSON e rode `python fluxo/fluxo.py proximo --lista anuncios|posts ENTRADA.json`. Se ClickUp e Drive não baterem, o script avisa: pergunte antes de numerar. Anúncios e posts são **sequências separadas** (os dois já usaram os mesmos números antigos). Se a tarefa já tem `[CMDxxx]`, mantenha o número.
 4. **Nomes.** `python fluxo/fluxo.py nomes --lista ... --cmd N --tarefa "<nome da tarefa>"` devolve o novo nome da tarefa, da pasta e dos arquivos.
 5. **Modo teste termina aqui:** mostre, por tarefa, a lista, o status, a descrição resumida, o número e os nomes que usaria, e as ignoradas com o motivo. Nada escrito.
-6. **Modo real:** (a) renomeia a tarefa; (b) narra (`narrar.js --voz ...`, voz padrão `A`; a `DAN` só se a pessoa pedir) e **comenta na tarefa** o áudio para aprovação, marcado `[clone-ia]`; (c) espera a aprovação; (d) HeyGen formato B (passo 4); (e) anúncio: só REELS, com a margem de segurança (passo 6), e entrega depois da aprovação; post: B ou C; (f) validador; (g) cria a pasta no Drive e sobe os arquivos com os nomes padrão; (h) comenta o link da pasta na tarefa; (i) muda o status. Para o ClickUp use `clickup_update_task` e `clickup_create_task_comment`; para o Drive, `create_file` (pasta, depois arquivos).
+6. **Modo real:** (a) renomeia a tarefa; (b) narra (`narrar.js --voz DAN`; a voz é sempre a DAN) e **comenta na tarefa** o áudio para aprovação, marcado `[clone-ia]`; (c) espera a aprovação; (d) HeyGen formato B (passo 4); (e) anúncio: só REELS, com a margem de segurança (passo 6), e entrega depois da aprovação; post: B ou C; (f) validador; (g) cria a pasta no Drive e sobe os arquivos com os nomes padrão; (h) comenta o link da pasta na tarefa; (i) muda o status. Para o ClickUp use `clickup_update_task` e `clickup_create_task_comment`; para o Drive, `create_file` (pasta, depois arquivos).
 7. **Fechamento:** créditos usados (ElevenLabs em caracteres, HeyGen antes e depois com `get_current_user`).
 
 Regras:

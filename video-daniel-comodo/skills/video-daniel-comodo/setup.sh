@@ -5,7 +5,6 @@ DEST="$HOME/Comodo-Videos-Daniel"; mkdir -p "$DEST"; ENVF="$DEST/.env"
 if [ ! -f "$ENVF" ]; then
 cat > "$ENVF" <<'EOF'
 ELEVENLABS_API_KEY=
-ELEVENLABS_VOICE_A=
 ELEVENLABS_MODEL_A=eleven_v4
 ELEVENLABS_VOICE_DAN=
 ELEVENLABS_SETTINGS_A={"stability":0.1,"similarity_boost":0.88}
@@ -20,7 +19,7 @@ command -v python3 >/dev/null && python3 -m pip install --quiet --disable-pip-ve
 echo ""; echo "PASTA: $DEST"
 [ -n "$FALTA" ] && echo "FALTA INSTALAR:$FALTA"
 SEMCHAVE=0
-for k in ELEVENLABS_API_KEY ELEVENLABS_VOICE_A ELEVENLABS_VOICE_DAN HEYGEN_API_KEY; do
+for k in ELEVENLABS_API_KEY ELEVENLABS_VOICE_DAN HEYGEN_API_KEY; do
   grep -Eq "^$k=[^[:space:]]{6,}" "$ENVF" || { SEMCHAVE=1; echo "FALTA A CHAVE $k no $ENVF"; }
 done
 echo ""
