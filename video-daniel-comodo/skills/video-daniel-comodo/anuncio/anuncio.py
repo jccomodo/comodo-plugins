@@ -138,6 +138,6 @@ x = sp.add_parser("reaproveitar"); x.add_argument("antigo"); x.add_argument("vid
 x = sp.add_parser("overlay"); x.add_argument("pasta"); x.set_defaults(f=cmd_overlay)
 x = sp.add_parser("frames"); x.add_argument("pasta"); x.set_defaults(f=cmd_frames)
 x = sp.add_parser("render"); x.add_argument("pasta"); x.add_argument("formato", nargs="?", default="reels", choices=["story", "reels"]); x.set_defaults(f=cmd_render)
-x = sp.add_parser("censura"); x.add_argument("pasta"); x.add_argument("--palavra", required=True); x.add_argument("--formato", default="story", choices=["story", "reels"])
+x = sp.add_parser("censura"); x.add_argument("pasta"); x.add_argument("--palavra", required=True); x.add_argument("--formato", default="reels", choices=["story", "reels"])
 x.add_argument("--a", type=float); x.add_argument("--b", type=float); x.add_argument("--ocorrencia", type=int, default=1); x.set_defaults(f=cmd_censura)
 a = ap.parse_args(); a.pasta = os.path.abspath(a.pasta); a.f(a)

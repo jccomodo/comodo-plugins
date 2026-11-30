@@ -1,6 +1,6 @@
 ---
 name: video-daniel-comodo
-description: Gera vídeos com o clone de IA do Daniel (Cômodo) em três formatos — A horizontal 16:9 (vídeo principal do YouTube, estúdio Podcast Horizontal), B vertical 9:16 (Podcast Vertical, celular) e C tela dividida (método C: animações em cima, Daniel embaixo, legenda em pílula laranja na emenda). Narração com a voz dele na ElevenLabs (voz padrão ou voz nova, ex.: DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS REELS e STORY estilo B com copy animada e cartões), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "estilo B", "STORY/REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", primeira vez, "instalar", "começar", "vídeo de teste", "o clone já está funcionando?", mesmo sem dizer "skill".
+description: Gera vídeos com o clone de IA do Daniel (Cômodo) em três formatos — A horizontal 16:9 (vídeo principal do YouTube, estúdio Podcast Horizontal), B vertical 9:16 (Podcast Vertical, celular) e C tela dividida (método C: animações em cima, Daniel embaixo, legenda em pílula laranja na emenda). Narração com a voz dele na ElevenLabs (voz padrão ou voz nova, ex.: DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS, só no formato REELS), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", primeira vez, "instalar", "começar", "vídeo de teste", "o clone já está funcionando?", mesmo sem dizer "skill".
 ---
 
 # Vídeos do clone do Daniel (ElevenLabs + HeyGen)
@@ -17,7 +17,7 @@ Ordem fixa: **texto → narração → aprovação do áudio → vídeo → conf
 | 3. Aprovação do áudio | mandar o MP3 para ouvir | — |
 | 4. Vídeo | HeyGen look A ou B (passo 4) + `scripts/baixar_video.py` | HeyGen ≈ 20 créditos/min → **pedir OK** |
 | 5a. Edição YouTube/Shorts | formato C (passo 5) ou corte simples | 0 |
-| 5b. Edição de anúncio | `anuncio/anuncio.py` (passo 6): REELS simples ou STORY estilo B | 0 |
+| 5b. Edição de anúncio | `anuncio/anuncio.py` (passo 6): REELS (único formato de anúncio) | 0 |
 | 5c. Censura | `anuncio.py censura` (passo 8) | 0 |
 | 6. Validar | agente `validador-videos` (plugin validador-videos-comodo) | 0 |
 | 7. Entregar | MP4 + custo (Fechamento) | — |
@@ -38,7 +38,7 @@ Quando a pessoa acabou de instalar o plugin, pede para "começar", "instalar" ou
 Pasta do teste: `Comodo-Videos-Daniel/teste-inicial`. Se algo falhar, explique em uma frase e diga a próxima ação; não despeje erro técnico.
 
 ## Novo vídeo guiado (comando /novo-video)
-Para quem não quer montar prompt. Pergunte, com opções: **modelo** (Vertical, Horizontal, Tela dividida, Anúncio REELS (base do anúncio), Anúncio STORY estilo B), **voz** (A ou DAN) e **roteiro** (a pessoa cola o texto, ou diz o tema e você escreve e ela aprova; YouTube segue `references/ESTRUTURA_ROTEIRO_YOUTUBE.md`). Depois siga a ordem fixa do topo, pedindo OK dos custos e esperando o "aprovada" do áudio.
+Para quem não quer montar prompt. Pergunte, com opções: **modelo** (Vertical, Horizontal, Tela dividida, Anúncio REELS), **voz** (A ou DAN) e **roteiro** (a pessoa cola o texto, ou diz o tema e você escreve e ela aprova; YouTube segue `references/ESTRUTURA_ROTEIRO_YOUTUBE.md`). Depois siga a ordem fixa do topo, pedindo OK dos custos e esperando o "aprovada" do áudio.
 
 ## Os três formatos
 
@@ -149,28 +149,23 @@ O B pode estar em qualquer pasta: aponte o `preparar` direto para o MP4 dele (el
    Depois **quadros**, **sfx** e **montar**. Os tempos do sfx saem das chamadas `P(nome, 0, [[t, 1, ...]])` do overlay: `--soft` = entrada de ícone grande (avatar, loja, balão); `--tick` = check, número ou moeda; `--swish` = saída ou movimento grande. De 10 a 20 sons para 25 s, nunca dois a menos de 0,15 s. O **montar** deixa o áudio em −14 LUFS e confere a sincronia: o deslocamento tem que ser 0,00 s.
 5. **Validar antes de entregar**: rodar o agente `validador-videos` (se existir) ou revisar você mesmo os quadros contra: palavra cortada pela pílula, elementos sobrepostos, margem, trecho parado, elemento atrasado.
 
-## 6. Anúncio (ADS) — edição REELS simples ou STORY estilo B (0 crédito)
+## 6. Anúncio (ADS) — só formato REELS (0 crédito)
 Parte do vídeo **B vertical** da HeyGen. Motor em `<pasta desta skill>/anuncio/` (modelo pronto = anúncio "Visita Marcada 1"). Cada anúncio tem uma pasta de edição (ex.: `<anuncio>/edit`).
 ```
 python "<pasta desta skill>/anuncio/anuncio.py" novo VIDEO_B.mp4 PASTA/edit
-python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit                  (REELS: a base do anúncio; é o padrão)
-python "<pasta desta skill>/anuncio/anuncio.py" overlay PASTA/edit                 (depois de escrever o overlay_mods.js)
-python "<pasta desta skill>/anuncio/anuncio.py" frames PASTA/edit                  (renderiza copy + cartões, ~3 min)
-python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit story           (STORY estilo B, depois do REELS aprovado)
+python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit                  (REELS: o único formato de anúncio disponível)
 ```
 - **novo** copia o modelo, transcreve (`palavras.json`) e monta o overlay de exemplo. Corrija grafias no `palavras.json` (nomes, "Cômodo").
-- **A base do anúncio é o REELS.** Todo anúncio começa por ele: `render` (sem formato) gera `saida_REELS.mp4`. Legenda de ADS em pílula vermelha `#E5322B` (y 1066), dois zooms ×1,166 trocando no início de frase, CTA final escurecendo + "clica no / **botão** / aqui embaixo" (as palavras que o Daniel fala), áudio −19,5 LUFS.
+- **O REELS é o único formato de anúncio por enquanto. Não existe STORY nem FEED: não ofereça, não gere e não mencione.** Todo anúncio começa por ele: `render` (sem formato) gera `saida_REELS.mp4`. Legenda de ADS em pílula vermelha `#E5322B` (y 1066), dois zooms ×1,166 trocando no início de frase, CTA final escurecendo + "clica no / **botão** / aqui embaixo" (as palavras que o Daniel fala), áudio −19,5 LUFS.
 - **Margem de segurança do REELS** (`margem_A_reels_ads.png`): verde x 64–1015 e y 301–1161, mais um degrau até y 1265 só para x 64–922 (embaixo à direita fica livre, é a interface do Reels). Tudo que não é o vídeo (legenda, CTA) fica dentro do verde. O build confere sozinho e imprime "margem REELS ... OK, tudo dentro"; se imprimir FORA, ajuste antes de entregar. Cartões e copy do estilo B não cabem no REELS (a boca do Daniel fica em y ≈ 800): são do STORY.
-- **STORY estilo B** (desdobramento do REELS aprovado): copy cinética `kin()` (palavras grandes entrando com a fala) e cartões de vidro `mod()` com ícones, contadores e fluxos, no `overlay_mods.js` (use o do Visita Marcada como modelo). No `build_story_b.py` ajuste só os blocos `>>> DO ANÚNCIO <<<`: `KIN` = os mesmos intervalos dos `kin()` (ali a pílula some) e os tempos dos sons (pop em número/ícone, whoosh em entrada de copy/cartão). Pílula em y 1425; margem do STORY x 64–1015 / y 285–1634. Estilo B nunca leva banco de vídeo nem 3D.
-- **Ordem de entrega dos ADS: REELS (base) → aprovação → STORY → FEED.** O STORY e o FEED saem do REELS aprovado, com o mesmo roteiro e a mesma edição.
-- Saída: `saida_REELS.mp4` / `saida_STORY.mp4` na pasta de edição; copie para a pasta do anúncio com nome claro (ex.: `Visita Marcada 1 - REELS.mp4`).
+- **Entrega do anúncio: só o REELS**, depois da aprovação da pessoa.
+- Saída: `saida_REELS.mp4` na pasta de edição; copie para a pasta do anúncio com nome claro (ex.: `Visita Marcada 1 - REELS.mp4`).
 
 ## 7. Refazer com voz nova reaproveitando a edição (0 crédito na edição)
 Mesmo roteiro, narração nova (outra voz ou outro take) → vídeo B novo na HeyGen → reaplica a edição pronta:
 ```
 python "<pasta desta skill>/anuncio/anuncio.py" reaproveitar EDIT_ANTIGO VIDEO_B_NOVO.mp4 PASTA_NOVA/edit
-python "<pasta desta skill>/anuncio/anuncio.py" frames PASTA_NOVA/edit
-python "<pasta desta skill>/anuncio/anuncio.py" render PASTA_NOVA/edit story
+python "<pasta desta skill>/anuncio/anuncio.py" render PASTA_NOVA/edit
 ```
 - Transcreve a fala nova e casa palavra por palavra com a antiga (`tmap.json`). Copy animada, cartões, sons e intervalos sem pílula vão sozinhos para o tempo novo; legenda e zooms são recalculados da fala nova.
 - Abaixo de ~90% de palavras casadas, o roteiro mudou: confira os tempos à mão.
@@ -180,8 +175,8 @@ python "<pasta desta skill>/anuncio/anuncio.py" render PASTA_NOVA/edit story
 ## 8. Censura de palavrão (pi + tarja preta na boca, estilo TV)
 Depois do primeiro render (a boca é medida no vídeo montado, com zoom):
 ```
-python "<pasta desta skill>/anuncio/anuncio.py" censura PASTA/edit --palavra merda [--formato story|reels]
-python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit story
+python "<pasta desta skill>/anuncio/anuncio.py" censura PASTA/edit --palavra merda 
+python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit
 ```
 - Acha a palavra no `palavras.json`, mede o começo/fim pelo volume da voz (tabela com `PI` impressa: confira que não sobra o "m" antes nem corta a palavra anterior) e grava `censura.json`.
 - O render então zera a voz no trecho, põe um pi de 1 kHz no mesmo volume da fala, uma tarja preta 210×104 seguindo os lábios quadro a quadro e troca a legenda por `m***a`.
@@ -200,7 +195,7 @@ Onde está tudo (ClickUp, workspace da Cômodo; só estas duas listas, YouTube f
 | Pasta do Drive | "1. Criativos" `15zPvUAbID_eDzi-1vwUDkOcUws8zTrZS` | "1. Instagram" `1aVwpe3-FUk4L0SdWNkIY1yAQNgUoBzdA` |
 | Status de entrada | exatamente `gravar` | exatamente `gravar` |
 | Status ao entregar | `validação - edição` | `validação - arte` |
-| Pasta e arquivos | `CMD224 <título>` com `CMD224 - REELS.mp4` (base), `- STORY`, `- FEED` | `CMD149 <título sem "Postagem ">` com `CMD149.mp4` e `CMD149_capa.png` |
+| Pasta e arquivos | `CMD224 <título>` com só `CMD224 - REELS.mp4` | `CMD149 <título sem "Postagem ">` com `CMD149.mp4` e `CMD149_capa.png` |
 
 Passos (os cálculos de número e nomes são do `fluxo/fluxo.py`, não de cabeça):
 1. **Achar tarefas.** `clickup_filter_tasks` com `list_ids` das duas listas, `statuses: ["gravar"]`, `subtasks: false`. Para cada uma, `clickup_get_task_comments`: se houver **qualquer** comentário com link (Drive, YouTube, http), a tarefa **não é tocada**. `python fluxo/fluxo.py elegivel --status gravar --comentarios COM.json` confirma. Tarefa em edição ou validação não entra mesmo sem link.
@@ -208,7 +203,7 @@ Passos (os cálculos de número e nomes são do `fluxo/fluxo.py`, não de cabeç
 3. **Número.** Junte os nomes de **todas** as tarefas da lista (`include_closed: true`, percorra todas as páginas, `has_more`) e das subpastas da pasta do Drive (`search_files` com `parentId`), grave num JSON e rode `python fluxo/fluxo.py proximo --lista anuncios|posts ENTRADA.json`. Se ClickUp e Drive não baterem, o script avisa: pergunte antes de numerar. Anúncios e posts são **sequências separadas** (os dois já usaram os mesmos números antigos). Se a tarefa já tem `[CMDxxx]`, mantenha o número.
 4. **Nomes.** `python fluxo/fluxo.py nomes --lista ... --cmd N --tarefa "<nome da tarefa>"` devolve o novo nome da tarefa, da pasta e dos arquivos.
 5. **Modo teste termina aqui:** mostre, por tarefa, a lista, o status, a descrição resumida, o número e os nomes que usaria, e as ignoradas com o motivo. Nada escrito.
-6. **Modo real:** (a) renomeia a tarefa; (b) narra (`narrar.js --voz ...`, voz padrão `A`; a `DAN` só se a pessoa pedir) e **comenta na tarefa** o áudio para aprovação, marcado `[clone-ia]`; (c) espera a aprovação; (d) HeyGen formato B (passo 4); (e) anúncio: edição estilo B (passo 6), STORY → aprovação → REELS → FEED; post: B ou C; (f) validador; (g) cria a pasta no Drive e sobe os arquivos com os nomes padrão; (h) comenta o link da pasta na tarefa; (i) muda o status. Para o ClickUp use `clickup_update_task` e `clickup_create_task_comment`; para o Drive, `create_file` (pasta, depois arquivos).
+6. **Modo real:** (a) renomeia a tarefa; (b) narra (`narrar.js --voz ...`, voz padrão `A`; a `DAN` só se a pessoa pedir) e **comenta na tarefa** o áudio para aprovação, marcado `[clone-ia]`; (c) espera a aprovação; (d) HeyGen formato B (passo 4); (e) anúncio: só REELS, com a margem de segurança (passo 6), e entrega depois da aprovação; post: B ou C; (f) validador; (g) cria a pasta no Drive e sobe os arquivos com os nomes padrão; (h) comenta o link da pasta na tarefa; (i) muda o status. Para o ClickUp use `clickup_update_task` e `clickup_create_task_comment`; para o Drive, `create_file` (pasta, depois arquivos).
 7. **Fechamento:** créditos usados (ElevenLabs em caracteres, HeyGen antes e depois com `get_current_user`).
 
 Regras:
