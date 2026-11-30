@@ -1,23 +1,33 @@
 # Plugin video-daniel-comodo
 
-Faz vídeos com o clone de IA do Daniel: você manda o texto, aprova o áudio e recebe o MP4.
+Faz vídeos com o clone de IA do Daniel: você escolhe o modelo, aprova o áudio e recebe o MP4. Sem precisar escrever prompt.
 
 ## Três formatos
 - **A — Horizontal (principal):** 16:9 para o YouTube, Daniel no estúdio (look Podcast Horizontal).
 - **B — Vertical:** 9:16 para Shorts e Reels (look Podcast Vertical).
 - **C — Tela dividida:** 9:16 com animações em cima, o Daniel embaixo e a legenda em pílula laranja no meio. É montado a partir do B, sem gastar créditos.
 
-## Instalar (uma vez por computador)
-1. Tenha o app **Claude** (aba Code), o **Node.js LTS**, o **Python 3** e o **ffmpeg**.
-2. Em Personalização → Plugins → Adicionar, adicione o marketplace **jccomodo/comodo-plugins** e instale `video-daniel-comodo`.
-3. Em Personalização → Conectores, conecte a **HeyGen** com o login da conta da Cômodo.
-4. No primeiro pedido, o Claude roda o setup e abre o arquivo `.env` em `Comodo-Videos-Daniel`. Cole ali as chaves da Cômodo (ElevenLabs, id da voz do Daniel, HeyGen) e salve. Não cole chave no chat.
+## Comece por aqui
+1. Instale o marketplace **jccomodo/comodo-plugins** e este plugin (Personalização → Plugins → Adicionar marketplace).
+2. Digite **`/comecar`**. O Claude confere o computador, abre o arquivo das chaves, conecta a HeyGen e **roda o vídeo de teste**: o clone dizendo "Olá, o seu clone já está funcionando". Você só responde às perguntas e aprova o áudio.
 
-## Usar
-Exemplos:
+Se `/comecar` ainda não aparecer, abra uma conversa nova ou escreva "quero começar a usar o clone do Daniel": o Claude segue o mesmo roteiro.
+
+## Comandos
+| Comando | O que faz |
+|---|---|
+| `/comecar` | Primeira vez: instala, confere e roda o vídeo de teste. |
+| `/novo-video` | Vídeo novo guiado: escolhe modelo, voz e roteiro com opções. |
+| `/clone-clickup` | Fluxo do ClickUp. Sem nada depois, é teste: só lê e mostra o que faria. |
+
+## O que você precisa ter
+App **Claude** (aba Code), conta da Cômodo, as **chaves** que o João manda por canal privado e o login da **HeyGen**. Node.js, Python e ffmpeg o Claude avisa se faltarem. **Nunca cole chave no chat**: elas só vão no arquivo `.env` que o Claude abre.
+
+## Pedidos de uma linha (depois do teste)
 - "Faz um vídeo do Daniel, formato A, falando este texto: ..."
-- "Gera a cena 1 no formato B."
-- "Agora faz a versão C (tela dividida) dessa cena."
+- "Agora faz a versão tela dividida desse vídeo."
+- "Refaça o anúncio X com a voz DAN, aproveitando a edição."
+- "Censure o palavrão do vídeo X."
 
 O Claude grava a narração, espera você aprovar, gera o vídeo e entrega o MP4 com o custo.
 

@@ -1,33 +1,37 @@
-# Comece aqui — vídeos do Daniel em 2 textos
+# Comece aqui — vídeos do Daniel
 
-Você não precisa saber programar. Cole o **Texto 1** uma vez e depois use o **Texto 2** sempre que quiser um vídeo. O Claude faz o resto e pede seu OK antes de gastar créditos.
+Você não precisa saber programar nem montar prompt. Cole **um texto**, responda às perguntas e, no fim, você já tem o seu primeiro vídeo: o clone dizendo **"Olá, o seu clone já está funcionando"**.
 
 ## Antes de começar (uma vez só)
 1. Instale o app **Claude** (claude.ai/download) e entre com a conta da Cômodo. Use a aba **Code**.
-2. Peça ao João as **chaves da Cômodo** (ElevenLabs, HeyGen e os ids das vozes), por um canal privado. Você só cola no arquivo `.env` quando o Claude abrir. **Nunca cole chave no chat.**
+2. Peça ao João as **chaves da Cômodo** (ElevenLabs, HeyGen e os ids das vozes), por canal privado. Você só cola no arquivo `.env` quando o Claude abrir. **Nunca cole chave no chat.**
 3. Tenha o login da **HeyGen** da Cômodo para conectar no Claude.
 
 Este repositório é público: não precisa de convite. O endereço do marketplace é **`jccomodo/comodo-plugins`**.
 
-## Texto 1 — instalar (cole uma vez só, na aba Code)
+## Passo único — instalar e rodar o teste (cole na aba Code)
 ```
 Quero fazer vídeos do Daniel com os plugins da Cômodo.
 1. Instale o marketplace jccomodo/comodo-plugins e os plugins video-daniel-comodo, editor-videos-comodo e validador-videos-comodo. Se você não conseguir instalar sozinho, me diga exatamente onde clicar.
-2. Prepare meu computador rodando o setup da skill video-daniel-comodo e me avise se faltar instalar algum programa.
-3. Abra o arquivo .env para eu colar as chaves que recebi. Não me peça as chaves no chat.
-4. Confira se a HeyGen está conectada na conta da Cômodo.
+2. Depois, siga o guia "Primeira vez" da skill video-daniel-comodo: prepare meu computador, abra o arquivo .env para eu colar as chaves (não me peça as chaves no chat), confira a HeyGen e rode comigo o vídeo de teste "Olá, o seu clone já está funcionando".
 ```
-Se o Claude pedir para clicar: **Personalização → Plugins → Adicionar marketplace → `jccomodo/comodo-plugins`**, instale os três plugins. A HeyGen fica em **Personalização → Conectores → HeyGen** (login da conta da Cômodo).
+Se o Claude pedir um clique: **Personalização → Plugins → Adicionar marketplace → `jccomodo/comodo-plugins`**. A HeyGen fica em **Personalização → Conectores → HeyGen** (login da conta da Cômodo).
 
-## Texto 2 — pedir um vídeo (troque só o que está entre colchetes)
-```
-Use a skill video-daniel-comodo.
-Formato: [vertical para Reels | horizontal para YouTube | tela dividida | anúncio STORY estilo B]
-Voz: [DAN]
-Roteiro:
-[cole o texto aqui]
-Antes de gastar créditos, me diga quanto custa e espere meu OK. No fim, passe o validador e me entregue o MP4.
-```
+## O que o Claude vai fazer com você
+1. Preparar o computador e avisar se faltar algum programa (Node.js, Python, ffmpeg).
+2. Abrir o `.env` para você colar as chaves e salvar.
+3. Conferir a HeyGen e mostrar o saldo de créditos.
+4. **Perguntar qual clone testar:** Vertical (recomendado para o primeiro teste), Horizontal ou Anúncio REELS. E qual voz: A (padrão) ou DAN (voz nova).
+5. Gerar o áudio do teste e mandar para você ouvir. Você responde **"aprovada"**.
+6. Gerar o vídeo (cerca de 3 créditos da HeyGen), conferir e entregar o MP4 com o custo.
+
+Depois do teste, o plugin passa a ter comandos prontos:
+
+| Comando | O que faz |
+|---|---|
+| `/comecar` | Roda o teste de novo (ou na primeira vez, se o texto acima ainda não tiver rodado). |
+| `/novo-video` | Vídeo novo guiado: você escolhe modelo, voz e roteiro com opções. |
+| `/clone-clickup` | Fluxo do ClickUp. Sem nada depois, é teste: só lê e mostra o que faria. |
 
 ## Pedidos de uma linha
 - `Refaça o anúncio [nome] com a voz DAN, aproveitando a edição.`
@@ -36,16 +40,12 @@ Antes de gastar créditos, me diga quanto custa e espere meu OK. No fim, passe o
 - `Troque a frase "[frase]" sem regravar tudo.`
 
 ## Se aparecer um aviso
-- **FALTA INSTALAR** (Node.js, Python ou ffmpeg): instale o que o Claude indicar e cole o Texto 1 de novo.
+- **FALTA INSTALAR** (Node.js, Python ou ffmpeg): instale o que o Claude indicar e peça para continuar.
 - **FALTA A CHAVE**: cole a chave no `.env` que o Claude abriu, salve e peça para continuar.
 - **HeyGen em outra conta**: desconecte e entre com o login da Cômodo.
-
-## O que acontece depois
-1. O Claude grava a narração e manda para você ouvir. Você responde **"aprovada"**.
-2. Ele diz quantos créditos da HeyGen vai gastar. Você responde **"pode gerar"**.
-3. Ele edita, passa o validador e entrega o MP4 com o custo.
+- **O Claude pede a chave no chat**: não cole. A chave só vai no `.env`.
 
 ## Custo de referência
-- Narração: ≈ 1 crédito ElevenLabs por caractere (1 min ≈ 1.000).
-- Vídeo do Daniel (HeyGen Avatar 6 Turbo): ≈ 20 créditos por minuto.
+- Narração: ≈ 1 crédito ElevenLabs por caractere (1 min ≈ 1.000). O teste usa ≈ 130.
+- Vídeo do Daniel (HeyGen Avatar 6 Turbo): ≈ 20 créditos por minuto. O teste custa ≈ 3.
 - Edição, tela dividida, anúncio, censura e validador: 0 crédito.

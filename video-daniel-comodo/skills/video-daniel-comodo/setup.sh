@@ -19,6 +19,10 @@ command -v ffmpeg >/dev/null || FALTA="$FALTA ffmpeg (brew install ffmpeg);"
 command -v python3 >/dev/null && python3 -m pip install --quiet --disable-pip-version-check faster-whisper mediapipe playwright pillow numpy && python3 -m playwright install chromium
 echo ""; echo "PASTA: $DEST"
 [ -n "$FALTA" ] && echo "FALTA INSTALAR:$FALTA"
+SEMCHAVE=0
 for k in ELEVENLABS_API_KEY ELEVENLABS_VOICE_A HEYGEN_API_KEY; do
-  grep -Eq "^$k=[^[:space:]]{6,}" "$ENVF" || echo "FALTA A CHAVE $k no $ENVF"
+  grep -Eq "^$k=[^[:space:]]{6,}" "$ENVF" || { SEMCHAVE=1; echo "FALTA A CHAVE $k no $ENVF"; }
 done
+echo ""
+if [ -z "$FALTA" ] && [ "$SEMCHAVE" = 0 ]; then echo "TUDO PRONTO: falta so conectar a HeyGen no Claude e rodar o video de teste (comando /comecar)."
+else echo "PROXIMO PASSO: resolva o que faltou acima e rode este setup de novo (ou o comando /comecar, que guia tudo)."; fi

@@ -27,6 +27,10 @@ Write-Output ""
 Write-Output "PASTA: $dest"
 if ($falta.Count) { Write-Output ("FALTA INSTALAR: " + ($falta -join "; ")) }
 $txt = Get-Content $envFile -Raw
+$semChave = @()
 foreach ($k in "ELEVENLABS_API_KEY","ELEVENLABS_VOICE_A","HEYGEN_API_KEY") {
-  if ($txt -notmatch "(?m)^$k=\S{6,}") { Write-Output "FALTA A CHAVE $k no $envFile" }
+  if ($txt -notmatch "(?m)^$k=\S{6,}") { $semChave += $k; Write-Output "FALTA A CHAVE $k no $envFile" }
 }
+Write-Output ""
+if (-not $falta.Count -and -not $semChave.Count) { Write-Output "TUDO PRONTO: falta so conectar a HeyGen no Claude e rodar o video de teste (comando /comecar)." }
+else { Write-Output "PROXIMO PASSO: resolva o que faltou acima e rode este setup de novo (ou o comando /comecar, que guia tudo)." }

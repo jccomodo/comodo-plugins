@@ -1,6 +1,6 @@
 ---
 name: video-daniel-comodo
-description: Gera vídeos com o clone de IA do Daniel (Cômodo) em três formatos — A horizontal 16:9 (vídeo principal do YouTube, estúdio Podcast Horizontal), B vertical 9:16 (Podcast Vertical, celular) e C tela dividida (método C: animações em cima, Daniel embaixo, legenda em pílula laranja na emenda). Narração com a voz dele na ElevenLabs (voz padrão ou voz nova, ex.: DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS REELS e STORY estilo B com copy animada e cartões), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "estilo B", "STORY/REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", mesmo sem dizer "skill".
+description: Gera vídeos com o clone de IA do Daniel (Cômodo) em três formatos — A horizontal 16:9 (vídeo principal do YouTube, estúdio Podcast Horizontal), B vertical 9:16 (Podcast Vertical, celular) e C tela dividida (método C: animações em cima, Daniel embaixo, legenda em pílula laranja na emenda). Narração com a voz dele na ElevenLabs (voz padrão ou voz nova, ex.: DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS REELS e STORY estilo B com copy animada e cartões), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "estilo B", "STORY/REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", primeira vez, "instalar", "começar", "vídeo de teste", "o clone já está funcionando?", mesmo sem dizer "skill".
 ---
 
 # Vídeos do clone do Daniel (ElevenLabs + HeyGen)
@@ -23,6 +23,24 @@ Ordem fixa: **texto → narração → aprovação do áudio → vídeo → conf
 | 7. Entregar | MP4 + custo (Fechamento) | — |
 
 Refazer um vídeo pronto com **outra voz** = passos 2 → 3 → 4 com o mesmo roteiro e depois `anuncio.py reaproveitar` (passo 7): a edição antiga é reaplicada no tempo da fala nova, sem refazer animação à mão.
+
+## Primeira vez: instalar e rodar o vídeo de teste (comando /comecar)
+Quando a pessoa acabou de instalar o plugin, pede para "começar", "instalar" ou "testar", ou roda `/comecar`, **não espere ela escrever prompt**: conduza tudo, uma pergunta de cada vez, com opções para escolher (`AskUserQuestion`). Termine sempre com um vídeo de teste pronto. Fale curto e sem jargão.
+
+1. **Preparar o computador** (seção 0): rode o setup. Leia só o resultado: `FALTA INSTALAR` → diga em uma linha o que instalar e espere; `FALTA A CHAVE` → abra o `.env` para ela colar (nunca peça, leia ou mostre chave) e espere o "salvei". `TUDO PRONTO` → siga.
+2. **HeyGen**: `get_current_user`. Conta da Cômodo e saldo em créditos: diga "HeyGen conectada, N créditos". Outra conta ou desconectada: oriente (Personalização → Conectores → HeyGen) e espere.
+3. **Qual clone testar** (duas perguntas juntas):
+   - Modelo: **Vertical** (Podcast Vertical, 9:16: recomendado para o primeiro teste), **Horizontal** (Podcast Horizontal, 16:9, YouTube) ou **Anúncio REELS** (o vertical com legenda em pílula e o final "clica no botão"). Tela dividida e anúncio estilo B precisam de roteiro de cenas: ficam para `/novo-video`, depois do teste.
+   - Voz: **A** (Daniel v4, padrão) ou **DAN** (voz nova).
+4. **Narração do teste**: o roteiro é fixo, `teste/roteiro_teste.txt` ao lado deste SKILL.md: "Olá, o seu clone já está funcionando e este é o seu primeiro vídeo. Se você está me vendo e me ouvindo, a instalação deu certo." Diga o custo (≈ 130 caracteres de ElevenLabs), gere com `narrar.js teste/roteiro_teste.txt --saida PASTA/audio --voz <A|DAN>` e mande o MP3 para ouvir.
+5. **Aprovação**: só depois do "aprovada" vá à HeyGen (passo 4): vertical = look B, horizontal = look A, mesmas regras de sempre (Avatar 6 Turbo, ≈ 3 créditos). Anúncio REELS: gere o vertical e rode `anuncio.py novo` e `render reels`.
+6. **Conferir e entregar**: confira quadros e boca, rode o validador se existir, diga onde está o MP4, quantos créditos gastou (antes e depois) e o que a pessoa deve olhar: voz do Daniel, boca acompanhando, frase inteira.
+7. **Próximo passo** (pergunta com opções): novo vídeo (`/novo-video`), anúncio, fluxo do ClickUp (`/clone-clickup`, começa em modo teste) ou terminar.
+
+Pasta do teste: `Comodo-Videos-Daniel/teste-inicial`. Se algo falhar, explique em uma frase e diga a próxima ação; não despeje erro técnico.
+
+## Novo vídeo guiado (comando /novo-video)
+Para quem não quer montar prompt. Pergunte, com opções: **modelo** (Vertical, Horizontal, Tela dividida, Anúncio STORY estilo B, Anúncio REELS), **voz** (A ou DAN) e **roteiro** (a pessoa cola o texto, ou diz o tema e você escreve e ela aprova; YouTube segue `references/ESTRUTURA_ROTEIRO_YOUTUBE.md`). Depois siga a ordem fixa do topo, pedindo OK dos custos e esperando o "aprovada" do áudio.
 
 ## Os três formatos
 
