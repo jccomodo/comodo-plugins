@@ -28,7 +28,7 @@ Refazer um vídeo pronto com **outra voz** = passos 2 → 3 → 4 com o mesmo ro
 Quando a pessoa acabou de instalar o plugin, pede para "começar", "instalar" ou "testar", ou roda `/comecar`, **não espere ela escrever prompt**: conduza tudo, uma pergunta de cada vez, com opções para escolher (`AskUserQuestion`). Termine sempre com um vídeo de teste pronto (sem pedir aprovação do áudio). Fale curto e sem jargão.
 
 1. **Preparar o computador** (seção 0): rode o setup. Leia só o resultado: `FALTA INSTALAR` → diga em uma linha o que instalar e espere; `FALTA A CHAVE` → abra o `.env` para ela colar (nunca peça, leia ou mostre chave) e espere o "salvei". `TUDO PRONTO` → siga.
-2. **HeyGen**: `get_current_user`. Conta da Cômodo e saldo em créditos: diga "HeyGen conectada, N créditos". Outra conta ou desconectada: oriente (Personalização → Conectores → HeyGen) e espere.
+2. **HeyGen**: `get_current_user`. Conta da Cômodo e saldo em créditos: diga "HeyGen conectada, N créditos". Se a ferramenta não existir ou pedir login, o conector **HeyGen (Avatar API)** ainda não está ligado nesta conta: o plugin já traz o servidor `heygen` (`https://mcp.heygen.com/mcp/v1/`, login por OAuth, sem chave). Peça para a pessoa digitar `/mcp`, escolher `heygen` e entrar com o login da conta da Cômodo, e depois reiniciar a conversa. Se ainda não aparecer, rode `claude mcp add --transport http --scope user heygen https://mcp.heygen.com/mcp/v1/` e repita o login. No app (claude.ai): Personalização → Conectores → Adicionar conector personalizado, nome `HeyGen`, endereço acima (em workspace de equipe, quem administra precisa adicionar). **Não confunda com o "HyperFrames by HeyGen": é outro produto e não serve para o clone.** Outra conta ou desconectada: espere.
 3. **Sem escolha: o teste já vem pronto.** Não pergunte modelo nem voz. O padrão está em `teste/padrao.json` ao lado deste SKILL.md: **vertical** (Podcast Vertical, 9:16), **voz DAN** e **sem aprovação do áudio**. Diga em uma linha o que vai fazer e quanto custa: "Vou gerar o vídeo de teste no clone vertical, com a voz DAN (≈ 130 caracteres e ≈ 3 créditos)", e siga, sem pedir confirmação. As outras opções (horizontal, voz A, tela dividida, anúncios) aparecem só no final, em `/novo-video`.
 4. **Narração do teste**: o roteiro é fixo, `teste/roteiro_teste.txt` ao lado deste SKILL.md: "Olá, o seu clone já está funcionando e este é o seu primeiro vídeo. Se você está me vendo e me ouvindo, a instalação deu certo." Gere com `narrar.js teste/roteiro_teste.txt --saida PASTA/audio --voz DAN` (a voz de `teste/padrao.json`). Não mande para aprovar: o áudio é só uma frase.
 5. **Vídeo**: vá direto à HeyGen (passo 4), sem esperar aprovação: look B vertical, Avatar 6 Turbo, ≈ 3 créditos.
@@ -59,7 +59,7 @@ Python: no Windows `python` (ou `py`), no Mac `python3`.
 1. Windows: `powershell -ExecutionPolicy Bypass -File "<pasta desta skill>\setup.ps1"`. Mac: `bash "<pasta desta skill>/setup.sh"`.
 2. Se avisar FALTA INSTALAR, peça para a pessoa instalar o que faltou e rode de novo.
 3. Se avisar FALTA A CHAVE: abra o `.env` para a pessoa (Windows `notepad "%USERPROFILE%\Comodo-Videos-Daniel\.env"`; Mac `open -e ~/Comodo-Videos-Daniel/.env`) e peça para colar as chaves **da Cômodo** (ElevenLabs, id da voz DAN, HeyGen) e salvar. **Nunca** peça chave no chat, nunca leia, imprima ou copie os valores do `.env`.
-4. Conector da HeyGen: precisa estar conectado no Claude (Personalização → Conectores → HeyGen) **na conta da Cômodo**, com login feito pela própria pessoa. Confira com `get_current_user`; se a conta não for a da Cômodo, pare e avise.
+4. Conector da HeyGen (Avatar API): precisa estar conectado **na conta da Cômodo**, com login feito pela própria pessoa, como descrito no passo 2 acima. Confira com `get_current_user`; se a conta não for a da Cômodo, pare e avise. Se só existir o "HyperFrames by HeyGen", a skill não funciona: ligue o `heygen` (passo 2).
 5. O setup também instala o que o formato C usa (`faster-whisper playwright pillow numpy` + `python -m playwright install chromium`, ≈ 300 MB na 1ª vez). Se tudo já estiver instalado, pule o setup.
 6. Windows: rode os scripts com `$env:PYTHONIOENCODING='utf-8'` no PowerShell para os acentos aparecerem certos no console.
 
@@ -115,6 +115,15 @@ O `reference_look_id` (Daniel – 55) faz o clone mexer as mãos e o rosto como 
 4. `create_video_from_avatar`: `avatarId`, `audioAssetId`, `engine: {"type": "heygen-avatar-6-turbo", "reference_look_id": "67cdf4fd28ed46a6819f7cebf3cdadd1"}`, `aspectRatio` da tabela, `resolution: "1080p"`, `title`.
 5. Em segundo plano: `python scripts/baixar_video.py VIDEO_ID PASTA/video.mp4` (só consulta e baixa). Se der timeout, `get_video` com o id. **Nunca recriar o vídeo para "ver se anda".**
 6. Conferir quadros (`ffmpeg -ss 5 -i video.mp4 -frames:v 1 quadro.jpg`) e a sincronia boca/áudio antes de entregar.
+
+**Plano B, sem o conector HeyGen (só com a chave `HEYGEN_API_KEY` do `.env`).** Use só se o conector não puder ser ligado (veja o passo 2 de "Primeira vez"); o conector continua sendo o caminho preferido. O script `scripts/heygen_api.py` faz o mesmo pela API v3 e nunca imprime a chave:
+```
+python scripts/heygen_api.py saldo                                  (não gasta)
+python scripts/heygen_api.py upload PASTA/audio/narracao.mp3        (não gasta; imprime o asset_id)
+python scripts/heygen_api.py criar --audio ASSET_ID --formato B --titulo "..."   (GASTA ≈ 20 créditos/min: só com o OK da pessoa)
+python scripts/heygen_api.py baixar VIDEO_ID PASTA/video.mp4        (não gasta)
+```
+`--formato B` é o vertical (Podcast Vertical, 9:16) e `A` o horizontal; sempre Avatar 6 Turbo, 1080p. **Atenção:** a carteira da chave de API pode ser separada da assinatura (o `saldo` mostra o valor). Se o `criar` responder falta de crédito, **pare**, avise a pessoa e não tente de novo: o caminho certo é ligar o conector.
 
 Vídeos longos: **uma cena por áudio** (cada `cena_XX.mp3` vira um vídeo). Se uma sair ruim, refaz só ela. Para juntar cenas use o filtro concat do ffmpeg (nunca `-c copy`: dá deriva de áudio) e normalize o áudio final em −14 LUFS para YouTube. Textos na tela de vídeos do YouTube: nada em caixa alta.
 
