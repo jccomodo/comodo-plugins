@@ -9,7 +9,7 @@ Faz vídeos com o clone de IA do Daniel: você escolhe o modelo, aprova o áudio
 
 ## Comece por aqui
 1. Instale o marketplace **jccomodo/comodo-plugins** e este plugin (Personalização → Plugins → Adicionar marketplace).
-2. Digite **`/comecar`**. O Claude confere o computador, abre o arquivo das chaves, conecta a HeyGen e **roda o vídeo de teste**: o clone vertical, com a voz padrão do plugin, dizendo "Olá, o seu clone já está funcionando". Você só aprova o áudio.
+2. Digite **`/comecar`**. O Claude confere o computador, abre o arquivo das chaves, conecta a HeyGen e **roda o vídeo de teste**: o clone vertical, com a voz DAN, dizendo "Olá, o seu clone já está funcionando". Sem perguntas e sem aprovação: é só para você ver funcionando.
 
 Se `/comecar` ainda não aparecer, abra uma conversa nova ou escreva "quero começar a usar o clone do Daniel": o Claude segue o mesmo roteiro.
 

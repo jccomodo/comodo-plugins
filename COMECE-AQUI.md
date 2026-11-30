@@ -4,7 +4,7 @@ Você não precisa saber programar nem montar prompt. Cole **um texto**, respond
 
 ## Antes de começar (uma vez só)
 1. Instale o app **Claude** (claude.ai/download) e entre com a conta da Cômodo. Use a aba **Code**.
-2. Peça ao João as **chaves da Cômodo** (ElevenLabs, HeyGen e os ids das vozes), por canal privado. Você só cola no arquivo `.env` quando o Claude abrir. **Nunca cole chave no chat.**
+2. Peça ao João as **chaves da Cômodo** (ElevenLabs, HeyGen e os ids das vozes, incluindo a DAN), por canal privado. Você só cola no arquivo `.env` quando o Claude abrir. **Nunca cole chave no chat.**
 3. Tenha o login da **HeyGen** da Cômodo para conectar no Claude.
 
 Este repositório é público: não precisa de convite. O endereço do marketplace é **`jccomodo/comodo-plugins`**.
@@ -21,8 +21,8 @@ Se o Claude pedir um clique: **Personalização → Plugins → Adicionar market
 1. Preparar o computador e avisar se faltar algum programa (Node.js, Python, ffmpeg).
 2. Abrir o `.env` para você colar as chaves e salvar.
 3. Conferir a HeyGen e mostrar o saldo de créditos.
-4. Gerar o áudio do teste, já com o **clone vertical e a voz padrão do plugin** (sem perguntar nada) e mandar para você ouvir. Você responde **"aprovada"**.
-5. Gerar o vídeo (cerca de 3 créditos da HeyGen), conferir e entregar o MP4 com o custo.
+4. Gerar o áudio e o vídeo do teste, já com o **clone vertical e a voz DAN** (sem perguntar nada e sem pedir aprovação: é só para você ver funcionando).
+5. Conferir (cerca de 3 créditos da HeyGen) e entregar o MP4 com o custo.
 6. Mostrar o que dá para fazer depois: horizontal, voz nova, anúncio, ClickUp.
 
 Depois do teste, o plugin passa a ter comandos prontos:

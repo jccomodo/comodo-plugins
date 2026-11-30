@@ -20,7 +20,7 @@ command -v python3 >/dev/null && python3 -m pip install --quiet --disable-pip-ve
 echo ""; echo "PASTA: $DEST"
 [ -n "$FALTA" ] && echo "FALTA INSTALAR:$FALTA"
 SEMCHAVE=0
-for k in ELEVENLABS_API_KEY ELEVENLABS_VOICE_A HEYGEN_API_KEY; do
+for k in ELEVENLABS_API_KEY ELEVENLABS_VOICE_A ELEVENLABS_VOICE_DAN HEYGEN_API_KEY; do
   grep -Eq "^$k=[^[:space:]]{6,}" "$ENVF" || { SEMCHAVE=1; echo "FALTA A CHAVE $k no $ENVF"; }
 done
 echo ""

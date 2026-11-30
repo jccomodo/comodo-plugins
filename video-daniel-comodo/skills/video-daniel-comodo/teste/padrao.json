@@ -1,5 +1,6 @@
 {
-  "voz": "A",
+  "voz": "DAN",
   "modelo": "vertical",
-  "comentario": "Padrão do vídeo de teste do /comecar. Troque \"voz\" para DAN para usar a voz nova. O id de cada voz fica no .env de cada pessoa (ELEVENLABS_VOICE_<NOME>), nunca neste arquivo."
+  "aprovar_audio": false,
+  "comentario": "Padrão do vídeo de teste do /comecar: clone vertical, voz DAN, sem pedir aprovação do áudio. O id de cada voz fica no .env de cada pessoa (ELEVENLABS_VOICE_<NOME>), nunca neste arquivo."
 }

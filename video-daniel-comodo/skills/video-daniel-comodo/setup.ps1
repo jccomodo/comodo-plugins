@@ -28,7 +28,7 @@ Write-Output "PASTA: $dest"
 if ($falta.Count) { Write-Output ("FALTA INSTALAR: " + ($falta -join "; ")) }
 $txt = Get-Content $envFile -Raw
 $semChave = @()
-foreach ($k in "ELEVENLABS_API_KEY","ELEVENLABS_VOICE_A","HEYGEN_API_KEY") {
+foreach ($k in "ELEVENLABS_API_KEY","ELEVENLABS_VOICE_A","ELEVENLABS_VOICE_DAN","HEYGEN_API_KEY") {
   if ($txt -notmatch "(?m)^$k=\S{6,}") { $semChave += $k; Write-Output "FALTA A CHAVE $k no $envFile" }
 }
 Write-Output ""
