@@ -1,0 +1,5 @@
+{
+  "voz": "A",
+  "modelo": "vertical",
+  "comentario": "Padrão do vídeo de teste do /comecar. Troque \"voz\" para DAN para usar a voz nova. O id de cada voz fica no .env de cada pessoa (ELEVENLABS_VOICE_<NOME>), nunca neste arquivo."
+}

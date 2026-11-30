@@ -21,9 +21,9 @@ Se o Claude pedir um clique: **Personalização → Plugins → Adicionar market
 1. Preparar o computador e avisar se faltar algum programa (Node.js, Python, ffmpeg).
 2. Abrir o `.env` para você colar as chaves e salvar.
 3. Conferir a HeyGen e mostrar o saldo de créditos.
-4. **Perguntar qual clone testar:** Vertical (recomendado para o primeiro teste), Horizontal ou Anúncio REELS. E qual voz: A (padrão) ou DAN (voz nova).
-5. Gerar o áudio do teste e mandar para você ouvir. Você responde **"aprovada"**.
-6. Gerar o vídeo (cerca de 3 créditos da HeyGen), conferir e entregar o MP4 com o custo.
+4. Gerar o áudio do teste, já com o **clone vertical e a voz padrão do plugin** (sem perguntar nada) e mandar para você ouvir. Você responde **"aprovada"**.
+5. Gerar o vídeo (cerca de 3 créditos da HeyGen), conferir e entregar o MP4 com o custo.
+6. Mostrar o que dá para fazer depois: horizontal, voz nova, anúncio, ClickUp.
 
 Depois do teste, o plugin passa a ter comandos prontos:
 

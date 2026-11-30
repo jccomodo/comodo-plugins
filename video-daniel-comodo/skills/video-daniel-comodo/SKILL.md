@@ -29,13 +29,11 @@ Quando a pessoa acabou de instalar o plugin, pede para "começar", "instalar" ou
 
 1. **Preparar o computador** (seção 0): rode o setup. Leia só o resultado: `FALTA INSTALAR` → diga em uma linha o que instalar e espere; `FALTA A CHAVE` → abra o `.env` para ela colar (nunca peça, leia ou mostre chave) e espere o "salvei". `TUDO PRONTO` → siga.
 2. **HeyGen**: `get_current_user`. Conta da Cômodo e saldo em créditos: diga "HeyGen conectada, N créditos". Outra conta ou desconectada: oriente (Personalização → Conectores → HeyGen) e espere.
-3. **Qual clone testar** (duas perguntas juntas):
-   - Modelo: **Vertical** (Podcast Vertical, 9:16: recomendado para o primeiro teste), **Horizontal** (Podcast Horizontal, 16:9, YouTube) ou **Anúncio REELS** (o vertical com legenda em pílula e o final "clica no botão"). Tela dividida e anúncio estilo B precisam de roteiro de cenas: ficam para `/novo-video`, depois do teste.
-   - Voz: **A** (Daniel v4, padrão) ou **DAN** (voz nova).
-4. **Narração do teste**: o roteiro é fixo, `teste/roteiro_teste.txt` ao lado deste SKILL.md: "Olá, o seu clone já está funcionando e este é o seu primeiro vídeo. Se você está me vendo e me ouvindo, a instalação deu certo." Diga o custo (≈ 130 caracteres de ElevenLabs), gere com `narrar.js teste/roteiro_teste.txt --saida PASTA/audio --voz <A|DAN>` e mande o MP3 para ouvir.
-5. **Aprovação**: só depois do "aprovada" vá à HeyGen (passo 4): vertical = look B, horizontal = look A, mesmas regras de sempre (Avatar 6 Turbo, ≈ 3 créditos). Anúncio REELS: gere o vertical e rode `anuncio.py novo` e `render reels`.
+3. **Sem escolha: o teste já vem pronto.** Não pergunte modelo nem voz. O padrão está em `teste/padrao.json` ao lado deste SKILL.md: **vertical** (Podcast Vertical, 9:16) e **voz A**. Diga em uma linha o que vai fazer: "Vou gerar o vídeo de teste no clone vertical, com a voz padrão do Daniel". As outras opções (horizontal, voz DAN, tela dividida, anúncios) aparecem só no final, em `/novo-video`.
+4. **Narração do teste**: o roteiro é fixo, `teste/roteiro_teste.txt` ao lado deste SKILL.md: "Olá, o seu clone já está funcionando e este é o seu primeiro vídeo. Se você está me vendo e me ouvindo, a instalação deu certo." Diga o custo (≈ 130 caracteres de ElevenLabs), gere com `narrar.js teste/roteiro_teste.txt --saida PASTA/audio --voz <a voz de teste/padrao.json>` e mande o MP3 para ouvir.
+5. **Aprovação**: só depois do "aprovada" vá à HeyGen (passo 4): look B vertical, mesmas regras de sempre (Avatar 6 Turbo, ≈ 3 créditos).
 6. **Conferir e entregar**: confira quadros e boca, rode o validador se existir, diga onde está o MP4, quantos créditos gastou (antes e depois) e o que a pessoa deve olhar: voz do Daniel, boca acompanhando, frase inteira.
-7. **Próximo passo** (pergunta com opções): novo vídeo (`/novo-video`), anúncio, fluxo do ClickUp (`/clone-clickup`, começa em modo teste) ou terminar.
+7. **Próximo passo** (pergunta com opções): ver o horizontal, novo vídeo com roteiro próprio (`/novo-video`), anúncio, fluxo do ClickUp (`/clone-clickup`, começa em modo teste) ou terminar.
 
 Pasta do teste: `Comodo-Videos-Daniel/teste-inicial`. Se algo falhar, explique em uma frase e diga a próxima ação; não despeje erro técnico.
 
