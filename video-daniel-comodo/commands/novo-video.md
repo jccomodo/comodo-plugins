@@ -1,5 +1,5 @@
 ---
-description: Novo vídeo do Daniel, guiado: escolhe o modelo, a voz e o roteiro com opções, sem precisar montar prompt.
+description: Novo vídeo do Daniel, guiado: escolhe a orientação, o estilo (A, B, C ou D) e o roteiro com opções, sem precisar montar prompt.
 argument-hint: "[tema ou roteiro]"
 ---
 

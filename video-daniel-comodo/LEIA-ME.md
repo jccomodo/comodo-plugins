@@ -24,7 +24,7 @@ Se `/comecar` ainda não aparecer, abra uma conversa nova ou escreva "quero come
 | Comando | O que faz |
 |---|---|
 | `/comecar` | Primeira vez: instala, confere e roda o vídeo de teste. |
-| `/novo-video` | Vídeo novo guiado: escolhe modelo, voz e roteiro com opções. |
+| `/novo-video` | Vídeo novo guiado: escolhe orientação, estilo e roteiro com opções. |
 | `/clone-clickup` | Fluxo do ClickUp. Sem nada depois, é teste: só lê e mostra o que faria. |
 
 ## O que você precisa ter

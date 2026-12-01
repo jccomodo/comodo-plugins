@@ -24,7 +24,7 @@ O repositório é público: não precisa de convite.
 | Comando | O que faz |
 |---|---|
 | `/comecar` | Roda o teste de novo. |
-| `/novo-video` | Vídeo novo guiado: você escolhe o modelo e o roteiro com opções. A voz é sempre a DAN. |
+| `/novo-video` | Vídeo novo guiado: você escolhe a orientação, o estilo (A, B, C ou D) e o roteiro com opções. A voz é sempre a DAN. |
 | `/clone-clickup` | Fluxo do ClickUp. Sem nada depois, é teste: só lê e mostra o que faria. |
 
 ## Pedidos de uma linha
