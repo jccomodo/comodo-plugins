@@ -16,7 +16,7 @@ LD.CX = 540
 FMT = "REELS"; OUT_H = 1920; FONTS = os.path.join(W, "fonts")
 SRC = os.path.join(W, "src.mp4")
 PILL_FULL = 1066; CAP_EM = 56; PH = 92
-TXT = r"&H00FFFFFF&"; SH = r"ord0\shad0"; FN = r"nPoppins SemiBold0"; FN_B = r"nPoppins1"; FN_K = r"nPoppins Black0"
+TXT = r"&H00FFFFFF&"; SH = r"\bord0\shad0"; FN = r"\fnPoppins SemiBold\b0"; FN_B = r"\fnPoppins\b1"; FN_K = r"\fnPoppins Black\b0"
 PILL_C = r"&H2B32E5&"
 ZOOM_T = 1.166; CXF, CYF = 0.53, 0.46; FLIP_MIN, FLIP_FORCE = 2.4, 7.5
 def ts(x): h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60; return "%d:%02d:%05.2f" % (h, m, s)

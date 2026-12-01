@@ -29,7 +29,8 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.trecho, "-af",
                 "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,"
                 "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse",
                 "-ar", "44100", "-ac", "1", limpo], check=True)
-ganho = lufs(["-ss", str(a.inicio), "-t", str(a.fim - a.inicio), "-i", a.base]) - lufs(["-i", limpo])
+# janela larga (o medidor de volume precisa de >= 0,4 s): pega o contexto falado em volta do trecho que sai
+j0 = max(a.inicio - 1.2, 0); ganho = lufs(["-ss", str(j0), "-t", str(a.fim + 1.0 - j0), "-i", a.base]) - lufs(["-i", limpo])
 fc = ("[0:a]aformat=sample_rates=44100:channel_layouts=mono,asplit=2[a][b];"
       f"[a]atrim=0:{a.inicio},asetpts=N/SR/TB,afade=t=out:st={max(a.inicio - 0.03, 0)}:d=0.03[p1];"
       f"[b]atrim={a.fim},asetpts=N/SR/TB,afade=t=in:d=0.03[p3];"

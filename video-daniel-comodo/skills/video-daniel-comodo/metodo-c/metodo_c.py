@@ -9,6 +9,9 @@ Uso (sempre na ordem):
   (escreva as cenas em PASTA/overlay.html)
   python metodo_c.py teste PASTA 1.0,3.5,8.2                -> quadros soltos t_NN.png (topo) e p_NN.png (pílula) + folha_teste.jpg
   python metodo_c.py quadros PASTA [top,pill]               -> renderiza todos os quadros (30 fps)
+  python metodo_c.py quadros PASTA top,pill --trechos 3-8.5,12-18   -> só os quadros dos trechos (tela dividida em alguns momentos)
+  python metodo_c.py misturar PASTA VIDEO_EDITADO.mp4 SAIDA.mp4 --trechos 3-8.5,12-18 [--fade 0.25]
+                                                            -> vídeo estilo A ou B já pronto + tela dividida só nesses trechos (fade curto)
   python metodo_c.py sfx PASTA --soft 0,1.5 --tick 3.1 --swish 4.5
   python metodo_c.py montar PASTA SAIDA.mp4                 -> junta tudo, áudio -14 LUFS + sfx, confere sincronia e gera folha_final.jpg
 Nada aqui gasta créditos: o vídeo da HeyGen já precisa existir (formato B, Podcast Vertical, 9:16).
@@ -117,15 +120,30 @@ def teste(a):
         sh.paste(im, ((i % cols) * 360, (i // cols) * 373)); sh.paste(p, ((i % cols) * 360, (i // cols) * 373 + 320), p)
     sh.save(os.path.join(a.pasta, "folha_teste.jpg")); print("ok folha_teste.jpg")
 
+def parse_trechos(s):
+    """'3.0-8.5,12-18' -> [(3.0, 8.5), (12.0, 18.0)] (segundos)."""
+    out = []
+    for p in (s or "").split(","):
+        p = p.strip()
+        if not p: continue
+        x, y = p.split("-"); x, y = float(x), float(y)
+        if y <= x: raise SystemExit("trecho inválido: " + p)
+        out.append((x, y))
+    return sorted(out)
+
 def quadros(a):
     from playwright.sync_api import sync_playwright
     D = dur(os.path.join(a.pasta, "base.mp4"))
+    tr = parse_trechos(a.trechos)
+    N = int(round(D * FPS))
+    # com --trechos só se renderiza o que aparece (numeração absoluta: quadro i = tempo i/30)
+    idx = [i for i in range(N) if not tr or any(x - 0.05 <= i / FPS <= y + 0.05 for x, y in tr)]
     with sync_playwright() as pw:
         br = _browser(pw)
         for layer in a.camadas.split(","):
             out = os.path.join(a.pasta, "fr_" + layer); shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
             pg = _page(br, a.pasta, layer)
-            for i in range(int(round(D * FPS))):
+            for i in idx:
                 pg.evaluate("t=>window.render(t)", i / FPS)
                 clip = {"x": 0, "y": 0, "width": 1080, "height": 960} if layer == "top" else {"x": 0, "y": 900, "width": 1080, "height": 120}
                 pg.screenshot(path=os.path.join(out, "%05d.png" % (i + 1)), clip=clip, omit_background=(layer == "pill"))
@@ -180,12 +198,39 @@ def montar(a):
     ff("-i", a.saida, "-vf", f"select='{sel}',scale=270:480,tile=4x2", "-frames:v", "1", P("folha_final.jpg"))
     print("ok %s (%.2f s). Deslocamento do áudio: %.2f s (tem que ser 0,00). Veja folha_final.jpg." % (a.saida, dur(a.saida), k * 0.01))
 
+# ---------------- tela dividida só em alguns trechos (A ou B com momentos em C) ----------------
+def misturar(a):
+    """Pega um vídeo JÁ EDITADO (estilo A ou B, 1080x1920, mesma linha do tempo do base.mp4) e, nos trechos pedidos,
+    entra a tela dividida (animação em cima, Daniel embaixo, pílula na emenda) com fade curto. Fora dos trechos fica o vídeo editado.
+    O áudio é o do vídeo editado, sem mexer."""
+    P = lambda f: os.path.join(a.pasta, f); D = dur(P("base.mp4")); tr = parse_trechos(a.trechos)
+    if not tr: raise SystemExit("informe --trechos, ex.: --trechos 3.0-8.5,12-18")
+    if abs(dur(a.editado) - D) > 0.15: print("AVISO: o vídeo editado (%.2f s) não tem a mesma duração do base.mp4 (%.2f s): a tela dividida pode sair fora de sincronia." % (dur(a.editado), D))
+    f = a.fade; cmd = ["-i", a.editado]; fc = []; last = "[0:v]"
+    for k, (x, y) in enumerate(tr):
+        x = max(0.0, x); y = min(D, y); L = y - x; i0 = int(round(x * FPS)) + 1
+        for fl in ("fr_top", "fr_pill"):
+            if not os.path.exists(P("%s/%05d.png" % (fl, i0))): raise SystemExit("faltam quadros em %s para o trecho %.2f-%.2f: rode 'quadros PASTA top,pill --trechos ...' antes" % (fl, x, y))
+        cmd += ["-f", "lavfi", "-i", f"color=c=black:s=1080x1920:r={FPS}:d={L:.3f}", "-ss", f"{x:.3f}", "-t", f"{L:.3f}", "-i", P("daniel.mp4"),
+                "-framerate", str(FPS), "-start_number", str(i0), "-t", f"{L:.3f}", "-i", P("fr_top/%05d.png"),
+                "-framerate", str(FPS), "-start_number", str(i0), "-t", f"{L:.3f}", "-i", P("fr_pill/%05d.png")]
+        b = 1 + 4 * k
+        fc.append(f"[{b}:v][{b+1}:v]overlay=0:960:shortest=1[s{k}a];[s{k}a][{b+2}:v]overlay=0:0[s{k}b];[s{k}b][{b+3}:v]overlay=0:900:format=auto,"
+                  f"format=yuva420p,fade=t=in:st=0:d={f}:alpha=1,fade=t=out:st={max(L-f,0):.3f}:d={f}:alpha=1,setpts=PTS-STARTPTS+{x:.3f}/TB[s{k}]")
+        fc.append(f"{last}[s{k}]overlay=0:0:eof_action=pass:format=auto[o{k}]"); last = f"[o{k}]"
+    fc.append(f"{last}format=yuv420p[v]")
+    ff(*cmd, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-c:a", "copy", "-t", f"{dur(a.editado):.3f}", a.saida)
+    N = int(dur(a.saida) * FPS); sel = "+".join("eq(n\\,%d)" % int(FPS * (x + y) / 2) for x, y in tr[:8])
+    ff("-i", a.saida, "-vf", f"select='{sel}',scale=270:480,tile={min(len(tr),4)}x{(min(len(tr),8)+3)//4}", "-frames:v", "1", P("folha_mistura.jpg"))
+    print("ok %s (%.2f s) com tela dividida em %s. Veja folha_mistura.jpg (um quadro no meio de cada trecho)." % (a.saida, dur(a.saida), ", ".join("%.1f-%.1f s" % t for t in tr)))
+
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sp = ap.add_subparsers(dest="cmd", required=True)
 p = sp.add_parser("preparar"); p.add_argument("video"); p.add_argument("pasta"); p.set_defaults(f=preparar)
 p = sp.add_parser("chunks"); p.add_argument("pasta"); p.set_defaults(f=lambda a: chunks(a.pasta))
 p = sp.add_parser("daniel"); p.add_argument("pasta"); p.add_argument("--cabelo", type=float, required=True); p.add_argument("--rosto-x", type=float, required=True); p.add_argument("--zoom", type=float, default=1.25); p.set_defaults(f=daniel)
 p = sp.add_parser("teste"); p.add_argument("pasta"); p.add_argument("tempos"); p.set_defaults(f=teste)
-p = sp.add_parser("quadros"); p.add_argument("pasta"); p.add_argument("camadas", nargs="?", default="top,pill"); p.set_defaults(f=quadros)
+p = sp.add_parser("quadros"); p.add_argument("pasta"); p.add_argument("camadas", nargs="?", default="top,pill"); p.add_argument("--trechos", default=""); p.set_defaults(f=quadros)
+p = sp.add_parser("misturar"); p.add_argument("pasta"); p.add_argument("editado"); p.add_argument("saida"); p.add_argument("--trechos", required=True); p.add_argument("--fade", type=float, default=0.25); p.set_defaults(f=misturar)
 p = sp.add_parser("sfx"); p.add_argument("pasta"); p.add_argument("--soft"); p.add_argument("--tick"); p.add_argument("--swish"); p.set_defaults(f=sfx)
 p = sp.add_parser("montar"); p.add_argument("pasta"); p.add_argument("saida"); p.set_defaults(f=montar)
 a = ap.parse_args(); a.f(a)

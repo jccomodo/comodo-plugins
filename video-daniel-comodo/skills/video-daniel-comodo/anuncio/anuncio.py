@@ -19,7 +19,7 @@ except Exception: pass
 AQUI = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.join(AQUI, "modelo")
 PY = sys.executable
 nz = lambda x: re.sub(r"[^\wÀ-ÿ]", "", x.lower())
-ARQS = ["build_story_b.py", "build_reels.py", "legendas_designer.py", "rpB.py", "tmap.py", "overlay_head.html", "overlay_tail.html"]
+ARQS = ["build_story_b.py", "build_post_b.py", "build_reels.py", "legendas_designer.py", "rpB.py", "tmap.py", "overlay_head.html", "overlay_tail.html"]
 
 def transcrever(video, pasta):
     from faster_whisper import WhisperModel

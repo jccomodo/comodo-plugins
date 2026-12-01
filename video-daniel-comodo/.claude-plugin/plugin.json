@@ -1,7 +1,7 @@
 {
   "name": "video-daniel-comodo",
-  "version": "1.5.4",
-  "description": "Vídeos do clone do Daniel (A horizontal, B vertical, C tela dividida, anúncios), guiados por comandos: /comecar roda o vídeo de teste na primeira vez, /novo-video guia cada vídeo e /clone-clickup roda o fluxo do ClickUp.",
+  "version": "1.6.0",
+  "description": "Vídeos do clone do Daniel em 4 estilos (A padrão Cômodo, B cartões de vidro, C tela dividida, D motion art sem HeyGen; tela dividida pode ser só em trechos), vertical ou horizontal, guiados por comandos: /comecar, /novo-video e /clone-clickup, inclusive os ajustes pedidos nos comentários.",
   "author": {
     "name": "Cômodo"
   },

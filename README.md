@@ -4,7 +4,7 @@
 
 Marketplace privado com os plugins de vídeo da Cômodo:
 
-- **video-daniel-comodo**: vídeos com o clone de IA do Daniel nos formatos A (horizontal), B (vertical) e C (tela dividida); voz na ElevenLabs, vídeo na HeyGen. Veja `video-daniel-comodo/LEIA-ME.md`.
+- **video-daniel-comodo**: vídeos com o clone de IA do Daniel, vertical ou horizontal, em 4 estilos (A padrão Cômodo, B cartões de vidro, C tela dividida, D motion art sem HeyGen); voz na ElevenLabs, vídeo na HeyGen, ajustes pedidos no ClickUp. Veja `video-daniel-comodo/LEIA-ME.md`.
 - **editor-videos-comodo**: edição no padrão do time (reels/ADS CMDxxx, legenda padrão, zooms, motions, LUT) e decupagem com cortes suaves para o Premiere. Veja `editor-videos-comodo/LEIA-ME.md`.
 - **validador-videos-comodo**: validador crítico que escreve o laudo GRAVE/MÉDIO/LEVE antes da entrega. Veja `validador-videos-comodo/LEIA-ME.md`.
 

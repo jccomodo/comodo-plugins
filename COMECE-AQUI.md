@@ -30,10 +30,12 @@ O repositório é público: não precisa de convite.
 ## Pedidos de uma linha
 - `Refaça o anúncio [nome] com o áudio novo, aproveitando a edição.`
 - `Censure o palavrão do vídeo [nome].`
-- `Agora faça a versão tela dividida desse vídeo.`
+- `Faça esse vídeo no estilo B (cartões de vidro) e coloque tela dividida só nos trechos em que ele explica os passos.`
+- `Faça o vídeo no estilo D (motion art): só a voz e a animação, sem o clone.`
+- `Veja os comentários do ClickUp da tarefa [CMDxxx] e cuide dos ajustes.`
 - `Troque a frase "[frase]" sem regravar tudo.`
 
-Anúncios são só no formato **REELS** por enquanto.
+Os estilos são **A** padrão Cômodo, **B** cartões de vidro, **C** tela dividida e **D** motion art (o D não usa a HeyGen). A tela dividida pode ser só em alguns momentos de um vídeo A ou B. Anúncios são só no formato **REELS** por enquanto.
 
 ## Se aparecer um aviso
 - **FALTA INSTALAR** (Node.js, Python ou ffmpeg): aceite a instalação que o Claude oferecer ou instale o que ele indicar.
@@ -43,7 +45,7 @@ Anúncios são só no formato **REELS** por enquanto.
 - **O Claude pede a chave no chat**: não cole. A chave só vai no `.env`.
 
 ## Já instalou uma versão anterior?
-Atualize o marketplace `jccomodo/comodo-plugins` e o plugin `video-daniel-comodo` (Personalização → Plugins). A versão atual é a **1.5.4**. O `.env` e as chaves ficam como estão.
+Atualize o marketplace `jccomodo/comodo-plugins` e o plugin `video-daniel-comodo` (Personalização → Plugins). A versão atual é a **1.6.0**. O `.env` e as chaves ficam como estão.
 
 ## Custo de referência
 - Narração: ≈ 1 crédito ElevenLabs por caractere (1 min ≈ 1.000). O teste usa ≈ 130.

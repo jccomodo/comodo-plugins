@@ -1,6 +1,6 @@
 ---
 name: video-daniel-comodo
-description: Gera vídeos com o clone de IA do Daniel (Cômodo) em três formatos — A horizontal 16:9 (vídeo principal do YouTube, estúdio Podcast Horizontal), B vertical 9:16 (Podcast Vertical, celular) e C tela dividida (método C: animações em cima, Daniel embaixo, legenda em pílula laranja na emenda). Narração com a voz dele na ElevenLabs (sempre a voz DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS, só no formato REELS), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", primeira vez, "instalar", "começar", "vídeo de teste", "o clone já está funcionando?", mesmo sem dizer "skill".
+description: Gera vídeos com o clone de IA do Daniel (Cômodo) em duas orientações (horizontal 16:9 para YouTube, vertical 9:16 para Reels/Shorts) e quatro estilos de edição — A padrão Cômodo, B cartões de vidro, C tela dividida (animações em cima, Daniel embaixo, legenda em pílula laranja) e D motion art (só voz + animação, sem vídeo do clone e sem HeyGen). A tela dividida pode entrar só em alguns momentos de um vídeo A ou B. Narração com a voz dele na ElevenLabs (sempre a voz DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS, só no formato REELS), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", primeira vez, "instalar", "começar", "vídeo de teste", "o clone já está funcionando?", mesmo sem dizer "skill".
 ---
 
 # Vídeos do clone do Daniel (ElevenLabs + HeyGen)
@@ -15,8 +15,8 @@ Ordem fixa: **texto → narração → aprovação do áudio → vídeo → conf
 | 1. Texto | roteiro.txt (passo 1) | — |
 | 2. Voz | `node scripts/narrar.js roteiro.txt --saida PASTA/audio --voz DAN` (passo 2; a voz é sempre a DAN) | ElevenLabs ≈ 1 crédito/caractere → **pedir OK** |
 | 3. Aprovação do áudio | mandar o MP3 para ouvir | — |
-| 4. Vídeo | HeyGen look A ou B (passo 4) + `scripts/baixar_video.py` | HeyGen ≈ 20 créditos/min → **pedir OK** |
-| 5a. Edição YouTube/Shorts | formato C (passo 5) ou corte simples | 0 |
+| 4. Vídeo | HeyGen look horizontal ou vertical (passo 4) + `scripts/baixar_video.py`. **Estilo D: PULAR este passo (não renderiza, não gasta HeyGen)** | HeyGen ≈ 20 créditos/min → **pedir OK** |
+| 5a. Edição | estilo A, B, C ou D (seção "Os quatro estilos"); tela dividida pode entrar só em trechos de A/B (passo 5) | 0 |
 | 5b. Edição de anúncio | `anuncio/anuncio.py` (passo 6): REELS (único formato de anúncio) | 0 |
 | 5c. Censura | `anuncio.py censura` (passo 8) | 0 |
 | 6. Validar | agente `validador-videos` (plugin validador-videos-comodo) | 0 |
@@ -38,21 +38,33 @@ Quando a pessoa acabou de instalar o plugin, pede para "começar", "instalar" ou
 Pasta do teste: `Comodo-Videos-Daniel/teste-inicial`. Se algo falhar, explique em uma frase e diga a próxima ação; não despeje erro técnico.
 
 ## Novo vídeo guiado (comando /novo-video)
-Para quem não quer montar prompt. Pergunte, com opções: **modelo** (Vertical, Horizontal, Tela dividida, Anúncio REELS), **roteiro** (a voz é sempre a DAN, não pergunte) e **roteiro** (a pessoa cola o texto, ou diz o tema e você escreve e ela aprova; YouTube segue `references/ESTRUTURA_ROTEIRO_YOUTUBE.md`). Depois siga a ordem fixa do topo, pedindo OK dos custos e esperando o "aprovada" do áudio.
+Para quem não quer montar prompt. Pergunte, com opções: **orientação** (Vertical ou Horizontal; anúncio REELS é vertical), **estilo de edição** (A padrão Cômodo, B cartões de vidro, C tela dividida, D motion art) e **roteiro** (a voz é sempre a DAN, não pergunte; a pessoa cola o texto, ou diz o tema e você escreve e ela aprova; YouTube segue `references/ESTRUTURA_ROTEIRO_YOUTUBE.md`). Se o estilo for A ou B, pergunte também se quer **tela dividida em alguns momentos** (e em quais falas). Depois siga a ordem fixa do topo, pedindo OK dos custos e esperando o "aprovada" do áudio. **Estilo D: depois do áudio aprovado vai direto para a motion art, sem HeyGen.**
 
-## Os três formatos
+## Orientação e os quatro estilos
 
-| Formato | Para quê | Tamanho | Look da HeyGen | Custo do vídeo |
+Dois eixos separados (não confundir com os antigos "formatos A/B/C", que eram só orientação):
+
+**Orientação** (só importa quando há vídeo do clone):
+| Orientação | Para quê | Tamanho | Look da HeyGen | Custo do vídeo |
 |---|---|---|---|---|
-| **A — Horizontal** (principal) | vídeo de YouTube de 5 min | 16:9, 1920×1080 | Podcast Horizontal | ≈ 7 créditos a cada 20 s |
-| **B — Vertical** | Shorts, Reels, Stories | 9:16, 1080×1920 | Podcast Vertical | ≈ 7 créditos a cada 20 s |
-| **C — Tela dividida** | Shorts/Reels com explicação visual | 9:16, 1080×1920 | usa o vídeo do **B** | **0 crédito** (montado no computador) |
+| **Horizontal** | vídeo de YouTube de 5 min | 16:9, 1920×1080 | Podcast Horizontal | ≈ 7 créditos a cada 20 s |
+| **Vertical** | Shorts, Reels, posts | 9:16, 1080×1920 | Podcast Vertical | ≈ 7 créditos a cada 20 s |
 
-- Sem dizer o formato: o padrão é **A**. "Vertical", "celular", "Reels", "Shorts" = **B**. "Tela dividida", "método C", "com animação em cima" = **C**.
-- O **C sempre parte de um B pronto** (o mesmo áudio). Se não existir o B daquela cena, gere o B primeiro.
-- Um corte do A para Shorts NÃO se faz recortando o 16:9: gere o B com o mesmo áudio (recorte perde qualidade e corta o Daniel).
+**Estilo de edição:**
+| Estilo | Nome | O que é | Precisa do vídeo do clone (HeyGen)? |
+|---|---|---|---|
+| **A** | Padrão Cômodo | corte, zooms, legenda Poppins, palavras-chave grandes (no anúncio: legenda em pílula vermelha) | sim |
+| **B** | Cartões de vidro | copy animada + cartões de vidro com ícones sobre o Daniel (`anuncio/modelo`, seção 6) | sim (vertical) |
+| **C** | Tela dividida | animação em cima, Daniel embaixo, pílula laranja na emenda (seção 5) | sim (vertical) |
+| **D** | Motion art | só a voz DAN + animação, **sem o Daniel na tela** | **NÃO: pula a HeyGen** |
 
-Pastas: os scripts ficam em `scripts/` e `metodo-c/` ao lado deste SKILL.md (`<pasta desta skill>`). O trabalho e o `.env` ficam em `Comodo-Videos-Daniel` na pasta pessoal (Windows `%USERPROFILE%\Comodo-Videos-Daniel`; Mac `~/Comodo-Videos-Daniel`). Cada vídeo numa subpasta com nome curto (ex.: `atendimento-cena1`), com `A/`, `B/` e `C/` dentro quando houver mais de um formato. Nunca em Downloads.
+- Sem dizer nada: orientação horizontal e estilo A. "Celular", "Reels", "Shorts" = vertical. "Cartões", "vidro" = B. "Tela dividida", "método C", "com animação em cima" = C. "Motion art", "só animação", "sem rosto", "só a voz" = D.
+- **Estilo D:** a ordem fica texto → narração → aprovação do áudio → motion art. **Não crie vídeo na HeyGen** (nem look, nem upload do áudio, nem crédito). Diga em uma linha: "Estilo D: não precisa do clone, só da voz". A animação é montada a partir do MP3 aprovado (tempos das palavras com `scripts/transcrever.py`), 1080×1920 para vertical, Poppins, margens da zona segura; legenda e regras de animação encenando a fala (seção 5, passo 2 e 3). Sem rosto, então sem recorte, sem zoom, sem `anuncio.py`.
+- **Tela dividida não precisa ser o vídeo inteiro.** No estilo C ela ocupa o vídeo todo; nos estilos A e B ela pode entrar **só em alguns momentos** (para explicar um trecho) e voltar ao vídeo normal depois. Ver "Tela dividida em alguns momentos" na seção 5.
+- Tela dividida e B são sempre verticais, partem de um vídeo vertical pronto (o mesmo áudio). Se não existir, gere o vertical primeiro.
+- Um corte do horizontal para Shorts NÃO se faz recortando o 16:9: gere o vertical com o mesmo áudio (recorte perde qualidade e corta o Daniel).
+
+Pastas: os scripts ficam em `scripts/` e `metodo-c/` ao lado deste SKILL.md (`<pasta desta skill>`). O trabalho e o `.env` ficam em `Comodo-Videos-Daniel` na pasta pessoal (Windows `%USERPROFILE%\Comodo-Videos-Daniel`; Mac `~/Comodo-Videos-Daniel`). Cada vídeo numa subpasta com nome curto (ex.: `atendimento-cena1`), com `horizontal/`, `vertical/` e `edicao/` dentro quando houver mais de um. Nunca em Downloads.
 Python: no Windows `python` (ou `py`), no Mac `python3`.
 
 ## 0. Preparar o computador (só na 1ª vez)
@@ -86,7 +98,7 @@ Voz nova: crie a linha vazia `ELEVENLABS_VOICE_<NOME>=` no `.env`, abra o arquiv
   - Fala firme, menos feminina: `--stability 0.35 --style 0.15`.
   - Frase que ficou forçada/exagerada: regravar só ela com `--stability 0.5 --style 0`.
 - Mandar o áudio para a pessoa ouvir. Gerar uma variação por vez; apagar as descartadas quando ela escolher.
-- O mesmo áudio serve para A, B e C: narra uma vez só.
+- O mesmo áudio serve para horizontal, vertical e todos os estilos (A, B, C, D): narra uma vez só.
 
 ## 3. Trocar uma frase sem regravar tudo
 1. Tempo de cada palavra: `python scripts/transcrever.py narracao.mp3`.
@@ -97,13 +109,14 @@ Voz nova: crie a linha vazia `ELEVENLABS_VOICE_<NOME>=` no `.env`, abra o arquiv
    INICIO/FIM no silêncio entre palavras. Para alongar uma pausa, aumente `--depois`.
 4. Ouvir a emenda antes de entregar.
 
-## 4. Vídeo na HeyGen — formatos A e B (pedir OK dos créditos antes)
+## 4. Vídeo na HeyGen — horizontal e vertical (pedir OK dos créditos antes)
+**Pule este passo inteiro quando o estilo for D (motion art):** D não usa o clone.
 Sempre **Avatar 6 Turbo** (20 créditos/min ≈ 7 créditos a cada 20 s). Avatar 6 Pro custa o dobro: só se a pessoa pedir.
 
-| Formato | avatarId (look) | reference_look_id | aspectRatio |
+| Orientação | avatarId (look) | reference_look_id | aspectRatio |
 |---|---|---|---|
-| A — Podcast Horizontal | `28c10c546533472ca3da7ed6446631ca` | `67cdf4fd28ed46a6819f7cebf3cdadd1` | `16:9` |
-| B — Podcast Vertical | `bc28aa603072440397c832ec8b3a9c6a` | `67cdf4fd28ed46a6819f7cebf3cdadd1` | `9:16` |
+| Horizontal — Podcast Horizontal | `28c10c546533472ca3da7ed6446631ca` | `67cdf4fd28ed46a6819f7cebf3cdadd1` | `16:9` |
+| Vertical — Podcast Vertical | `bc28aa603072440397c832ec8b3a9c6a` | `67cdf4fd28ed46a6819f7cebf3cdadd1` | `9:16` |
 | (antigo) cenário original "Daniel – 55" | `67cdf4fd28ed46a6819f7cebf3cdadd1` | (não precisa) | `16:9` |
 
 O `reference_look_id` (Daniel – 55) faz o clone mexer as mãos e o rosto como o Daniel de verdade. Nunca pedir 9:16 com o look horizontal (a HeyGen corta as laterais): vertical é sempre o look vertical.
@@ -123,13 +136,14 @@ python scripts/heygen_api.py upload PASTA/audio/narracao.mp3        (não gasta;
 python scripts/heygen_api.py criar --audio ASSET_ID --formato B --titulo "..."   (GASTA ≈ 20 créditos/min: só com o OK da pessoa)
 python scripts/heygen_api.py baixar VIDEO_ID PASTA/video.mp4        (não gasta)
 ```
-`--formato B` é o vertical (Podcast Vertical, 9:16) e `A` o horizontal; sempre Avatar 6 Turbo, 1080p. **Atenção:** a carteira da chave de API pode ser separada da assinatura (o `saldo` mostra o valor). Se o `criar` responder falta de crédito, **pare**, avise a pessoa e não tente de novo: o caminho certo é ligar o conector.
+`--formato B` é o vertical (Podcast Vertical, 9:16) e `A` o horizontal (aqui A/B são só a orientação do look, não o estilo de edição); sempre Avatar 6 Turbo, 1080p. **Atenção:** a carteira da chave de API pode ser separada da assinatura (o `saldo` mostra o valor). Se o `criar` responder falta de crédito, **pare**, avise a pessoa e não tente de novo: o caminho certo é ligar o conector.
 
 Vídeos longos: **uma cena por áudio** (cada `cena_XX.mp3` vira um vídeo). Se uma sair ruim, refaz só ela. Para juntar cenas use o filtro concat do ffmpeg (nunca `-c copy`: dá deriva de áudio) e normalize o áudio final em −14 LUFS para YouTube. Textos na tela de vídeos do YouTube: nada em caixa alta.
 
 Look novo (outro cenário/roupa): a pessoa cria no Look Studio da HeyGen (referência Daniel – 55, "Retrato" para vertical, "Paisagem" para horizontal, modelo pessoal ligado, ≈ 1 crédito por geração) a partir de um prompt que você escreve; depois `list_avatar_looks` no grupo `becfcd04c73a48998272a0b4011748a7` para pegar o id.
 
-## 5. Formato C — tela dividida (método C)
+## 5. Estilo C — tela dividida (método C)
+Usado no vídeo inteiro (estilo C) ou só em trechos de um vídeo A/B (ver "Tela dividida em alguns momentos", no fim desta seção).
 Layout fixo 1080×1920: **topo 0–960** = animação sobre fundo claro quadriculado; **embaixo 960–1920** = Daniel do formato B ampliado (≈ 1,25×, topo do cabelo ~66 px abaixo da emenda); **legenda** = pílula laranja `#FF3B1E`, Poppins SemiBold 64, 1–3 palavras, centrada na emenda (y = 960), cresce com as palavras.
 
 Tudo pelo script `metodo-c/metodo_c.py` (nada gasta crédito):
@@ -157,8 +171,18 @@ O B pode estar em qualquer pasta: aponte o `preparar` direto para o MP4 dele (el
    Depois **quadros**, **sfx** e **montar**. Os tempos do sfx saem das chamadas `P(nome, 0, [[t, 1, ...]])` do overlay: `--soft` = entrada de ícone grande (avatar, loja, balão); `--tick` = check, número ou moeda; `--swish` = saída ou movimento grande. De 10 a 20 sons para 25 s, nunca dois a menos de 0,15 s. O **montar** deixa o áudio em −14 LUFS e confere a sincronia: o deslocamento tem que ser 0,00 s.
 5. **Validar antes de entregar**: rodar o agente `validador-videos` (se existir) ou revisar você mesmo os quadros contra: palavra cortada pela pílula, elementos sobrepostos, margem, trecho parado, elemento atrasado.
 
+### Tela dividida em alguns momentos (estilos A e B com trechos em C)
+A tela dividida **não precisa durar o vídeo todo**. Em A ou B ela entra só nos momentos em que há algo a mostrar (um passo, uma lista, uma cena) e o vídeo volta ao normal depois.
+1. Monte e finalize o vídeo A ou B normalmente (ele continua sendo a base, com o áudio e a legenda dele).
+2. Escolha os **trechos** pela transcrição: de onde a explicação visual começa até onde termina (ex.: `3-8.5,17-21` em segundos). Trecho de pelo menos ~2 s, sem colar dois trechos (deixe ≥ 1 s de Daniel normal entre eles).
+3. `preparar`, `daniel` e o `overlay.html` como no estilo C (o overlay só precisa ter as cenas desses trechos).
+4. Renderize só o que aparece: `python metodo_c.py quadros PASTA top,pill --trechos 3-8.5,17-21`.
+5. Junte: `python metodo_c.py misturar PASTA VIDEO_EDITADO.mp4 SAIDA.mp4 --trechos 3-8.5,17-21 [--fade 0.25]`. Dentro de cada trecho entram, com fade de 0,25 s, a animação em cima e o Daniel embaixo com a pílula na emenda; fora dos trechos fica o vídeo A/B intacto, com o áudio original. O comando avisa se a duração do editado não bate com o `base.mp4`.
+6. Confira `folha_mistura.jpg` e a entrada/saída de cada trecho; rode o validador.
+**Quando houver tela dividida no estilo B:** o trecho cobre os cartões de vidro; não deixe um cartão abrindo no meio do fade.
+
 ## 6. Anúncio (ADS) — só formato REELS (0 crédito)
-Parte do vídeo **B vertical** da HeyGen. Motor em `<pasta desta skill>/anuncio/` (modelo pronto = anúncio "Visita Marcada 1"). Cada anúncio tem uma pasta de edição (ex.: `<anuncio>/edit`).
+Parte do vídeo **vertical** da HeyGen (anúncio usa o estilo A, padrão Cômodo, em REELS). Motor em `<pasta desta skill>/anuncio/` (modelo pronto = anúncio "Visita Marcada 1"). Cada anúncio tem uma pasta de edição (ex.: `<anuncio>/edit`).
 ```
 python "<pasta desta skill>/anuncio/anuncio.py" novo VIDEO_B.mp4 PASTA/edit
 python "<pasta desta skill>/anuncio/anuncio.py" render PASTA/edit                  (REELS: o único formato de anúncio disponível)
@@ -201,25 +225,39 @@ Onde está tudo (ClickUp, workspace da Cômodo; só estas duas listas, YouTube f
 |---|---|---|
 | Lista ClickUp | `901325286367` | `901325291639` |
 | Pasta do Drive | "1. Criativos" `15zPvUAbID_eDzi-1vwUDkOcUws8zTrZS` | "1. Instagram" `1aVwpe3-FUk4L0SdWNkIY1yAQNgUoBzdA` |
-| Status de entrada | exatamente `gravar` | exatamente `gravar` |
+| Status de entrada | exatamente `grav. + edit. - clone` | exatamente `grav. + edit. - clone` |
 | Status ao entregar | `validação - edição` | `validação - arte` |
 | Pasta e arquivos | `CMD224 <título>` com só `CMD224 - REELS.mp4` | `CMD149 <título sem "Postagem ">` com `CMD149.mp4` e `CMD149_capa.png` |
 
 Passos (os cálculos de número e nomes são do `fluxo/fluxo.py`, não de cabeça):
-1. **Achar tarefas.** `clickup_filter_tasks` com `list_ids` das duas listas, `statuses: ["gravar"]`, `subtasks: false`. Para cada uma, `clickup_get_task_comments`: se houver **qualquer** comentário com link (Drive, YouTube, http), a tarefa **não é tocada**. `python fluxo/fluxo.py elegivel --status gravar --comentarios COM.json` confirma. Tarefa em edição ou validação não entra mesmo sem link.
+1. **Achar tarefas.** `clickup_filter_tasks` com `list_ids` das duas listas, `statuses: ["grav. + edit. - clone"]`, `subtasks: false`. Para cada uma, `clickup_get_task_comments`: se houver **qualquer** comentário com link (Drive, YouTube, http), a tarefa **não é tocada**. `python fluxo/fluxo.py elegivel --status gravar --comentarios COM.json` confirma. Tarefa em edição ou validação não entra mesmo sem link.
 2. **Roteiro** = descrição da tarefa (`clickup_get_task` com `include: ["description"]`). Se estiver vazia, não é elegível: avise. Siga o texto, só ajuste pontuação para pausas.
 3. **Número.** Junte os nomes de **todas** as tarefas da lista (`include_closed: true`, percorra todas as páginas, `has_more`) e das subpastas da pasta do Drive (`search_files` com `parentId`), grave num JSON e rode `python fluxo/fluxo.py proximo --lista anuncios|posts ENTRADA.json`. Se ClickUp e Drive não baterem, o script avisa: pergunte antes de numerar. Anúncios e posts são **sequências separadas** (os dois já usaram os mesmos números antigos). Se a tarefa já tem `[CMDxxx]`, mantenha o número.
 4. **Nomes.** `python fluxo/fluxo.py nomes --lista ... --cmd N --tarefa "<nome da tarefa>"` devolve o novo nome da tarefa, da pasta e dos arquivos.
 5. **Modo teste termina aqui:** mostre, por tarefa, a lista, o status, a descrição resumida, o número e os nomes que usaria, e as ignoradas com o motivo. Nada escrito.
-6. **Modo real:** (a) renomeia a tarefa; (b) narra (`narrar.js --voz DAN`; a voz é sempre a DAN) e **comenta na tarefa** o áudio para aprovação, marcado `[clone-ia]`; (c) espera a aprovação; (d) HeyGen formato B (passo 4); (e) anúncio: só REELS, com a margem de segurança (passo 6), e entrega depois da aprovação; post: B ou C; (f) validador; (g) cria a pasta no Drive e sobe os arquivos com os nomes padrão; (h) comenta o link da pasta na tarefa; (i) muda o status. Para o ClickUp use `clickup_update_task` e `clickup_create_task_comment`; para o Drive, `create_file` (pasta, depois arquivos).
+6. **Modo real:** (a) renomeia a tarefa; (b) narra (`narrar.js --voz DAN`; a voz é sempre a DAN) e **comenta na tarefa** o áudio para aprovação, marcado `[clone-ia]`; (c) espera a aprovação; (d) **leia o estilo da tarefa** (`Estilo de Vídeo`/`Modelo` na descrição ou nos comentários; `python fluxo/fluxo.py estilo "<texto>"` devolve A, B, C ou D e se precisa de HeyGen) e, **se for D, pule a HeyGen** (só a voz + motion art); nos demais, HeyGen vertical (passo 4); (e) edição conforme o estilo: anúncio só REELS, com a margem de segurança (passo 6), e entrega depois da aprovação; post: A, B, C ou D, com tela dividida só nos trechos pedidos quando for A/B (passo 5); (f) validador; (g) cria a pasta no Drive e sobe os arquivos com os nomes padrão; (h) comenta o link da pasta na tarefa; (i) muda o status. Para o ClickUp use `clickup_update_task` e `clickup_create_task_comment`; para o Drive, `create_file` (pasta, depois arquivos).
 7. **Fechamento:** créditos usados (ElevenLabs em caracteres, HeyGen antes e depois com `get_current_user`).
 
 Regras:
-- Nunca mexa em tarefa fora de `gravar`, nem em tarefa com comentário de link.
+- Nunca mexa em tarefa fora de `grav. + edit. - clone` (o status `gravar` é de vídeo gravado pelo Daniel de verdade, não do clone), nem em tarefa com comentário de link.
 - Não renomeie nem apague pastas que já existem no Drive: só crie pasta nova e arquivos.
 - Pasta do Drive sem "CMD<número>" (ex.: "Ads Parceiros") não conta e não se mexe.
 - Número com decimal (CMD147.2, CMD192.v1.2) conta como o inteiro.
 - Tarefa Postagens com status `old` e número solto (ex.: "[CMD204] ... old") não conta.
+
+## 10. Tarefa que voltou com ajustes (status `ajustes - edição`)
+Vale para as postagens e anúncios que o fluxo entregou e a pessoa do time devolveu. Comando: "veja os comentários do ClickUp e cuide dos ajustes".
+1. **Ler tudo.** `clickup_get_task_comments` + `clickup_get_task` com `include: ["attachments","description"]`. Os comentários **depois** do `[clone-ia]` de entrega são o pedido. Imagem anexada (print): baixe com `clickup_download_task_attachment` **uma vez** e olhe a imagem. Não responda por inferência: ache o ponto exato (tempo e elemento) no vídeo.
+2. **Classificar cada pedido** e agir só no que ele pede (outros trechos ficam como estão):
+   - **Texto, posição, espaçamento, cor de um cartão ou etiqueta:** só o `overlay_mods.js` da edição daquele post. Remonte (`anuncio.py overlay PASTA`), confira uma prévia (`python rpB.py test T`), renderize **só os quadros do trecho** (`python rpB.py frames content|mask INI FIM`, quadro = segundos × 30) e monte de novo com o `args_STORY.json` (guarde a versão anterior como `saida_POST_anterior.mp4`).
+   - **Pronúncia ou fala errada:** é áudio. Refaça a narração (grafia fonética no `roteiro_audio.txt`, ex.: "souciau Sélin"; o roteiro exibido na tela continua com a grafia certa) e **pare para a pessoa aprovar o áudio**. Se ela mandar o MP3 pronto, use esse arquivo. Áudio novo = vídeo novo na HeyGen (≈ 20 créditos/min, diga o custo) e `anuncio.py reaproveitar EDIT_ANTIGO VIDEO_NOVO PASTA_NOVA/edit` para reaplicar a edição pelo `tmap.json`. No `build_post_b.py` os tempos escritos à mão passam por `M()` (já vem assim no modelo).
+   - **Ritmo ("lento", "rápido"):** acelere o vídeo montado inteiro, imagem e áudio juntos: `ffmpeg -i saida_POST.mp4 -filter_complex "[0:v]setpts=PTS/1.15,fps=30[v];[0:a]atempo=1.15[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k saida_1.15x.mp4`. Acelerar **depois** de montar mantém a sincronia da legenda e dos cartões.
+   - **Capa:** refaça só a capa (`capa.html` + `gerar.py`); varie o fundo em relação à capa anterior.
+3. **Conferir** o trecho alterado em quadros (e o resto por amostragem); rodar o validador se o ajuste mexeu em muitos quadros.
+4. **Entregar**: copie o novo `CMDxxx.mp4` (ou a capa) para a **mesma pasta do Drive**, mantendo o nome (o mesmo link continua valendo; não crie pasta nova nem apague a antiga). Guarde a versão anterior só no computador (`CMDxxx_anterior.mp4`).
+5. **ClickUp:** só depois da aprovação da pessoa, `clickup_create_task_comment` com `[clone-ia]` dizendo o que foi corrigido e os links, e `clickup_update_task` para `validação - arte` (postagem) ou `validação - edição` (anúncio). Não responda por cima dos comentários dela.
+
+Vídeo com áudio pronto enviado pela pessoa (MP3 próprio): vale como áudio aprovado. Confira a duração, suba para a HeyGen (passo 4) e siga; não regrave na ElevenLabs.
 
 ## O que não fazer (já reprovado)
 - Fundo verde/chroma para recortar o Daniel. Cenário novo = look feito na HeyGen (Look Studio), nunca recorte.
@@ -229,4 +267,4 @@ Regras:
 - Criar conta ou digitar senha: a pessoa faz o login.
 
 ## Fechamento
-No fim diga onde está o MP4 e o custo: caracteres ElevenLabs e créditos HeyGen (antes/depois via `get_current_user`). O formato C, a edição de anúncio, o reaproveitamento e a censura não gastam créditos. Antes de entregar, rode o validador (`validador-videos`) e corrija os achados GRAVE/MÉDIO.
+No fim diga onde está o MP4 e o custo: caracteres ElevenLabs e créditos HeyGen (antes/depois via `get_current_user`). Os estilos de edição (A, B, C, D), a tela dividida em trechos, a edição de anúncio, o reaproveitamento e a censura não gastam créditos; o estilo D também não gasta HeyGen (só a ElevenLabs da voz). Antes de entregar, rode o validador (`validador-videos`) e corrija os achados GRAVE/MÉDIO.
