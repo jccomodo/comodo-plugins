@@ -1,0 +1,1 @@
+Coloque aqui tusker-grotesk-3700-bold.ttf (copie da pasta "Fontes" do Drive: Marketing > 21. Clone HeyGen > 3. Plugin). O arquivo da fonte nao vai para o GitHub.

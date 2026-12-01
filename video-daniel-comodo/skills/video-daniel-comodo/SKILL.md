@@ -19,6 +19,7 @@ Ordem fixa: **texto → narração → aprovação do áudio → vídeo → conf
 | 5a. Edição | estilo A, B, C ou D (seção "Os quatro estilos"); tela dividida pode entrar só em trechos de A/B (passo 5) | 0 |
 | 5b. Edição de anúncio | `anuncio/anuncio.py` (passo 6): REELS (único formato de anúncio) | 0 |
 | 5c. Censura | `anuncio.py censura` (passo 8) | 0 |
+| 5d. **Capa** (todo post/Reels orgânico; anúncio não leva) | `capa/capa_auto.py` (seção 13): texto da capa da tarefa, fundo diferente do anterior, 2 objetos 3D | 0 |
 | 6. Validar | agente `validador-videos` (plugin validador-videos-comodo) | 0 |
 | 7. Entregar | MP4 + custo (Fechamento) | — |
 
@@ -240,7 +241,7 @@ Passos (os cálculos de número e nomes são do `fluxo/fluxo.py`, não de cabeç
 3. **Número.** Junte os nomes de **todas** as tarefas da lista (`include_closed: true`, percorra todas as páginas, `has_more`) e das subpastas da pasta do Drive (`search_files` com `parentId`), grave num JSON e rode `python fluxo/fluxo.py proximo --lista anuncios|posts ENTRADA.json`. Se ClickUp e Drive não baterem, o script avisa: pergunte antes de numerar. Anúncios e posts são **sequências separadas** (os dois já usaram os mesmos números antigos). Se a tarefa já tem `[CMDxxx]`, mantenha o número.
 4. **Nomes.** `python fluxo/fluxo.py nomes --lista ... --cmd N --tarefa "<nome da tarefa>"` devolve o novo nome da tarefa, da pasta e dos arquivos.
 5. **Modo teste termina aqui:** mostre, por tarefa, a lista, o status, a descrição resumida, o número e os nomes que usaria, e as ignoradas com o motivo. Nada escrito.
-6. **Modo real:** (a) renomeia a tarefa; (b) narra (`narrar.js --voz DAN`; a voz é sempre a DAN) e **comenta na tarefa** o áudio para aprovação, marcado `[clone-ia]`; (c) espera a aprovação; (d) **leia o estilo da tarefa** (`Estilo de Vídeo`/`Modelo` na descrição ou nos comentários; `python fluxo/fluxo.py estilo "<texto>"` devolve A, B, C ou D e se precisa de HeyGen) e, **se for D, pule a HeyGen** (só a voz + motion art); nos demais, HeyGen vertical (passo 4); (e) edição conforme o estilo: anúncio só REELS, com a margem de segurança (passo 6), e entrega depois da aprovação; post: A, B, C ou D, com tela dividida só nos trechos pedidos quando for A/B (passo 5); (f) validador; (g) cria a pasta no Drive e sobe os arquivos com os nomes padrão; (h) comenta o link da pasta na tarefa; (i) muda o status. Para o ClickUp use `clickup_update_task` e `clickup_create_task_comment`; para o Drive, `create_file` (pasta, depois arquivos).
+6. **Modo real:** (a) renomeia a tarefa; (b) narra (`narrar.js --voz DAN`; a voz é sempre a DAN) e **comenta na tarefa** o áudio para aprovação, marcado `[clone-ia]`; (c) espera a aprovação; (d) **leia o estilo da tarefa** (`Estilo de Vídeo`/`Modelo` na descrição ou nos comentários; `python fluxo/fluxo.py estilo "<texto>"` devolve A, B, C ou D e se precisa de HeyGen) e, **se for D, pule a HeyGen** (só a voz + motion art); nos demais, HeyGen vertical (passo 4); (e) edição conforme o estilo: anúncio só REELS, com a margem de segurança (passo 6), e entrega depois da aprovação; post: A, B, C ou D, com tela dividida só nos trechos pedidos quando for A/B (passo 5); (e2) **capa** (só postagem): leia "Texto na capa" da descrição, monte as linhas e rode `capa/capa_auto.py` (seção 13); (f) validador (confere também a capa: texto centralizado, 2 objetos 3D, fundo diferente da anterior); (g) cria a pasta no Drive e sobe os arquivos com os nomes padrão; (h) comenta o link da pasta na tarefa; (i) muda o status. Para o ClickUp use `clickup_update_task` e `clickup_create_task_comment`; para o Drive, `create_file` (pasta, depois arquivos).
 7. **Fechamento:** créditos usados (ElevenLabs em caracteres, HeyGen antes e depois com `get_current_user`).
 
 Regras:
@@ -259,7 +260,7 @@ Vale para as postagens e anúncios que o fluxo entregou e a pessoa do time devol
    - **Texto, posição, espaçamento, cor de um cartão ou etiqueta:** só o `overlay_mods.js` da edição daquele post. Remonte (`anuncio.py overlay PASTA`), confira uma prévia (`python rpB.py test T`), renderize **só os quadros do trecho** (`python rpB.py frames content|mask INI FIM`, quadro = segundos × 30) e monte de novo com o `args_STORY.json` (guarde a versão anterior como `saida_POST_anterior.mp4`).
    - **Pronúncia ou fala errada:** é áudio. Refaça a narração (grafia fonética no `roteiro_audio.txt`, ex.: "souciau Sélin"; o roteiro exibido na tela continua com a grafia certa) e **pare para a pessoa aprovar o áudio**. Se ela mandar o MP3 pronto, use esse arquivo. Áudio novo = vídeo novo na HeyGen (≈ 20 créditos/min, diga o custo) e `anuncio.py reaproveitar EDIT_ANTIGO VIDEO_NOVO PASTA_NOVA/edit` para reaplicar a edição pelo `tmap.json`. No `build_post_b.py` os tempos escritos à mão passam por `M()` (já vem assim no modelo).
    - **Ritmo ("lento", "rápido"):** acelere o vídeo montado inteiro, imagem e áudio juntos: `ffmpeg -i saida_POST.mp4 -filter_complex "[0:v]setpts=PTS/1.15,fps=30[v];[0:a]atempo=1.15[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k saida_1.15x.mp4`. Acelerar **depois** de montar mantém a sincronia da legenda e dos cartões.
-   - **Capa:** refaça só a capa (`capa.html` + `gerar.py`); varie o fundo em relação à capa anterior.
+   - **Capa:** refaça só a capa com `capa/capa_auto.py` (seção 13); o fundo varia sozinho em relação à anterior.
 3. **Conferir** o trecho alterado em quadros (no estilo B o validador olha: texto cobrindo rosto/mãos, cartão vazio esperando a fala, texto vazando do cartão, balão sem rabinho, trecho > 7 s sem animação, Seguir pequeno ou fora do meio, final que não emenda no começo) (e o resto por amostragem); rodar o validador se o ajuste mexeu em muitos quadros.
 4. **Entregar**: copie o novo `CMDxxx.mp4` (ou a capa) para a **mesma pasta do Drive**, mantendo o nome (o mesmo link continua valendo; não crie pasta nova nem apague a antiga). Guarde a versão anterior só no computador (`CMDxxx_anterior.mp4`).
 5. **ClickUp:** só depois da aprovação da pessoa, `clickup_create_task_comment` com `[clone-ia]` dizendo o que foi corrigido e os links, e `clickup_update_task` para `validação - arte` (postagem) ou `validação - edição` (anúncio). Não responda por cima dos comentários dela.
@@ -292,12 +293,23 @@ Quando a pessoa manda um MP3 novo (outra gravação) ou o áudio muda pouco:
 3. `anuncio.py reaproveitar EDIT_ANTIGO VIDEO_NOVO PASTA_NOVA/edit`, ajuste o `post.json` se precisar e renderize. Menos de ~85% das palavras casando = o texto mudou: use o vídeo novo inteiro.
 4. Se o áudio mudou só no final (ex.: pronúncia ou ciclo), o mesmo método vale: refaça só o trecho final.
 
-## 13. Capa do Reel/post (Tusker Grotesk, 1080×1920)
-`python capa/gerar_capa.py capa.json` (modelo e regras no topo do script). Título em caixa alta, linhas **justificadas pela tinta** (mesma largura e mesmas bordas), bloco **centralizado** na vertical e na horizontal, destaque numa linha (ex.: o "650" gigante), última linha ou palavra-chave em cor de destaque.
-- **Dois elementos 3D** (três.js no computador, sem IA de imagem): `capa/three3d/run3d.py balao_msg.html balao_msg.png` (também `heart`, `loja`, `album`, `popup`), em cantos opostos e sem tocar o texto. Vetor simples improvisado fica feio: só 3D.
-- **Fundo diferente da capa anterior**: laranja, escuro e claro em rodízio (CMD148 laranja, 149 escuro, 150 claro, 153 laranja). Objetos vermelhos não funcionam em fundo laranja (use brancos).
-- Nunca a tag "Case", sem aspas no título, texto compacto. O texto da capa vem da tarefa (campo "Texto na capa").
-- A fonte Tusker Grotesk não vai no repositório público: o `.ttf` fica em `capa/fonts/` (peça ao João).
+## 13. Capa do Reel/post (faz parte de TODO post: passo 5d)
+**Quando:** depois que a edição ficou aprovada e antes da entrega, em toda postagem/Reels orgânico (anúncio não leva capa). Entra no `/novo-video` (pergunte o texto da capa) e no `/clone-clickup` (o texto vem do campo "Texto na capa" da tarefa). A capa sai como `CMDxxx_capa.png`, 1080×1920, e sobe na mesma pasta do Drive do vídeo.
+
+**Um comando:**
+```
+python "<pasta desta skill>/capa/capa_auto.py" --cmd 153 --pasta PASTA_DO_POST --objetos balao_msg,heart --linhas "APROXIMADAMENTE|base;650|alt;OPORTUNIDADES DE VENDA|base;PELO INSTAGRAM|alt"
+```
+**Como funciona (por dentro):**
+1. **Fundo em rodízio:** laranja → escuro → claro. O script lê o histórico em `~/Comodo-Videos-Daniel/capas.json` e escolhe um fundo **diferente da capa anterior** (`--fundo` força um; ele avisa se repetir).
+2. **Objetos 3D:** `--objetos` leva exatamente 2 dos 5 prontos (`balao_msg`, `heart`, `loja`, `album`, `popup`). Já vêm renderizados em `capa/three3d/*.png`; se faltar algum, o `run3d.py` renderiza no computador (three.js no Chromium do Playwright, sem API paga) e o `gerar_capa.py` recorta pela caixa do alfa. Para criar um objeto novo, copie um `.html` de `capa/three3d` e mude as formas.
+3. **Posição:** os dois ficam em cantos opostos e **nunca tocam o texto**; o par alterna a cada post (um em cima à esquerda e outro embaixo à direita, depois o inverso).
+4. **Texto:** Tusker Grotesk em caixa alta, linhas **justificadas pela tinta** (todas com a mesma largura de tinta e as mesmas bordas, não pela caixa da fonte), bloco **centralizado** na vertical e na horizontal. A largura padrão é 640 px (700 em título curto).
+5. **Saída:** `capa.json` (o que foi usado) e `CMDxxx_capa.png` na pasta do post; o histórico é atualizado.
+
+**Como montar as `--linhas` a partir do "Texto na capa":** 3 a 4 linhas, caixa alta, sem aspas e sem a tag "Case"; quebre onde a frase respira ("TROCOU DE NOME / E O CLIENTE PERGUNTOU / MUDOU DE / DONO?"); o dado ou palavra-chave vira uma linha própria e grande (ex.: o "650"). Papéis de cor por linha: `base` (cor do texto), `alt` (segunda cor) e `dest` (destaque), ou um `#hex`.
+**Confira a imagem antes de entregar:** texto centralizado, dois 3D sem encostar no título, fundo diferente da anterior, nada cortado. Capa rejeitada: refaça só a capa (seção 10).
+**Fonte Tusker Grotesk:** não vai no repositório público. O script procura em `capa/fonts/`, `~/Comodo-Videos-Daniel/fonts/` e na pasta **"Fontes" do Drive** (Marketing > 21. Clone HeyGen > 3. Plugin > Fontes); sem ela, diz onde copiar. Regras do cliente: nunca a tag "Case", sem aspas, texto compacto e centralizado, 2 elementos 3D, vetor improvisado não.
 
 ## O que não fazer (já reprovado)
 - Fundo verde/chroma para recortar o Daniel. Cenário novo = look feito na HeyGen (Look Studio), nunca recorte.
