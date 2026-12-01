@@ -14,6 +14,13 @@ Faz vídeos com o clone de IA do Daniel: você escolhe a orientação e o estilo
 
 A **tela dividida não precisa ser o vídeo todo**: em A ou B ela pode entrar só em alguns momentos, para explicar um trecho, e voltar ao vídeo normal depois. Tudo isso é montado no computador, sem gastar créditos.
 
+## O que mais ele faz (1.7.0)
+- **Post/Reel orgânico no estilo B:** cartões de vidro com ícones no meio da tela, gancho em texto grande, botão Seguir e final em ciclo.
+- **Capa 3D** (Tusker Grotesk, dois objetos 3D, fundo diferente da anterior): `capa/gerar_capa.py`.
+- **Áudio:** pronúncia em inglês pela grafia fonética, regravação inteira (sem emendas), final em ciclo (`scripts/fim_ciclo.py`).
+- **MP3 novo sem refazer o vídeo todo:** `scripts/warp_video.py` ajusta o vídeo antigo ao áudio novo e a HeyGen gera só o trecho final.
+- **Ajustes do ClickUp:** lê os comentários e prints da tarefa em "ajustes - edição" e corrige só o que foi pedido.
+
 ## Comece por aqui
 1. Instale o marketplace **jccomodo/comodo-plugins** e este plugin (Personalização → Plugins → Adicionar marketplace).
 2. Digite **`/comecar`**. O Claude confere o computador, abre o arquivo das chaves, conecta a HeyGen e **roda o vídeo de teste**: o clone vertical, com a voz DAN, dizendo "Olá, o seu clone já está funcionando". Sem perguntas e sem aprovação: é só para você ver funcionando.

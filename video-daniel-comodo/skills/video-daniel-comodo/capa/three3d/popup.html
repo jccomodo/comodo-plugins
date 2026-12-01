@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(1600,1400);R.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(R),.04).texture;
+const C=new THREE.OrthographicCamera(-800,800,700,-700,1,6000);C.position.set(0,0,2400);C.lookAt(0,0,0);
+const wh=new THREE.MeshPhysicalMaterial({color:0xF6F4F0,roughness:.45,clearcoat:.8,clearcoatRoughness:.25,envMapIntensity:.55});
+const red=new THREE.MeshPhysicalMaterial({color:0xFF3B1E,roughness:.36,clearcoat:1,clearcoatRoughness:.15,envMapIntensity:.5});
+const dk=new THREE.MeshPhysicalMaterial({color:0x211A16,roughness:.5,clearcoat:.5,envMapIntensity:.4});
+const gl=new THREE.MeshPhysicalMaterial({color:0x9FC3DC,roughness:.08,clearcoat:1,envMapIntensity:1.4});
+const RB=(w,h,d,r,m,x,y,z)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,6,r),m);o.position.set(x,y,z);return o};
+const book=new THREE.Group();
+// capa escura do álbum e duas páginas abertas em V
+book.add(RB(1040,30,640,16,dk,0,-34,0));
+const pl=RB(500,14,580,8,wh,-262,0,0);pl.rotation.z=0.09;book.add(pl);
+const pr=RB(500,14,580,8,wh,262,0,0);pr.rotation.z=-0.09;book.add(pr);
+book.add(RB(26,40,600,10,red,0,-8,0));            // lombada vermelha no meio
+// página da esquerda: a foto (o "portfólio")
+const c=document.createElement('canvas');c.width=660;c.height=500;const x=c.getContext('2d');
+const gr=x.createLinearGradient(0,0,0,500);gr.addColorStop(0,'#FF5A38');gr.addColorStop(1,'#FFB89F');x.fillStyle=gr;x.fillRect(0,0,660,500);
+x.fillStyle='#FF3B1E';x.beginPath();x.arc(480,150,62,0,7);x.fill();
+x.fillStyle='#3A312B';x.beginPath();x.moveTo(0,500);x.lineTo(0,330);x.lineTo(170,190);x.lineTo(310,340);x.lineTo(430,250);x.lineTo(660,430);x.lineTo(660,500);x.fill();
+x.fillStyle='#17110D';x.beginPath();x.moveTo(0,500);x.lineTo(0,420);x.lineTo(210,360);x.lineTo(420,430);x.lineTo(660,380);x.lineTo(660,500);x.fill();
+const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;
+const fr=RB(400,10,310,8,wh,-262,18,10);fr.rotation.z=0.09;book.add(fr);
+const ph=new THREE.Mesh(new THREE.PlaneGeometry(360,272),new THREE.MeshStandardMaterial({map:tx,roughness:.5}));ph.rotation.x=-Math.PI/2;ph.rotation.z=0;ph.position.set(-262,25.5,10);ph.rotation.y=0;book.add(ph);
+ph.rotation.z=0;ph.rotateZ(0);
+// página da direita: a foto "levanta" e vira uma vitrine (loja pop-up)
+const shop=new THREE.Group();
+shop.add(RB(340,220,200,18,wh,0,110,0));
+shop.add(RB(366,24,222,12,wh,0,232,0));
+const aw=new THREE.Group();for(let i=0;i<6;i++){aw.add(RB(62,15,112,6,i%2?wh:red,-155+i*62,0,0))}
+aw.position.set(0,205,152);aw.rotation.x=0.50;shop.add(aw);
+shop.add(RB(86,142,16,8,dk,-82,72,100));
+shop.add(RB(156,110,16,10,dk,76,94,100));
+shop.add(RB(136,88,12,8,gl,76,94,108));
+shop.add(RB(166,12,28,6,red,76,38,108));
+shop.add(RB(200,44,16,8,red,0,260,92));
+shop.position.set(262,6,0);shop.scale.setScalar(1.0);book.add(shop);
+// balão de mensagem saindo da janela da vitrine
+const w=420,h=270,r=62,s=new THREE.Shape();
+s.moveTo(-w/2+r,-h/2);s.lineTo(-150,-h/2);s.lineTo(-215,-h/2-95);s.lineTo(-70,-h/2);s.lineTo(w/2-r,-h/2);
+s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);
+s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+const geo=new THREE.ExtrudeGeometry(s,{depth:36,bevelEnabled:true,bevelThickness:22,bevelSize:20,bevelSegments:10,curveSegments:28});geo.translate(0,0,-18);
+const bub=new THREE.Group();bub.add(new THREE.Mesh(geo,wh));
+for(let i=-1;i<=1;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(32,40,28),red);d.position.set(i*88,0,44);d.scale.z=.7;bub.add(d)}
+bub.position.set(330,430,190);bub.rotation.set(0,-0.15,0.08);book.add(bub);
+book.rotation.set(0.62,-0.30,0.04);S.add(book);
+S.add(new THREE.HemisphereLight(0xffffff,0x998877,.55));const k=new THREE.DirectionalLight(0xffffff,2.3);k.position.set(-600,1000,1100);S.add(k);
+const rl=new THREE.DirectionalLight(0xfff0e6,1.0);rl.position.set(900,-200,600);S.add(rl);
+R.render(S,C);window.READY=1;
+</script>

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(1400,1400);R.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(R),.04).texture;
+const C=new THREE.OrthographicCamera(-560,560,560,-560,1,4000);C.position.set(0,0,1600);C.lookAt(0,0,0);
+const wh=new THREE.MeshPhysicalMaterial({color:0xF6F4F0,roughness:.40,clearcoat:.9,clearcoatRoughness:.22,envMapIntensity:.6});
+const red=new THREE.MeshPhysicalMaterial({color:0xFF3B1E,roughness:.36,clearcoat:1,clearcoatRoughness:.15,envMapIntensity:.5});
+const w=560,h=360,r=80,s=new THREE.Shape();
+s.moveTo(-w/2+r,-h/2);s.lineTo(-190,-h/2);s.lineTo(-250,-h/2-120);s.lineTo(-90,-h/2);s.lineTo(w/2-r,-h/2);
+s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);
+s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+const geo=new THREE.ExtrudeGeometry(s,{depth:50,bevelEnabled:true,bevelThickness:30,bevelSize:28,bevelSegments:12,curveSegments:32});geo.translate(0,0,-25);
+const g=new THREE.Group();g.add(new THREE.Mesh(geo,wh));
+// três pontinhos (mensagem chegando)
+for(let i=-1;i<=1;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(44,48,32),red);d.position.set(i*118,0,62);d.scale.z=.7;g.add(d)}
+g.rotation.set(-0.12,0.30,-0.14);S.add(g);
+S.add(new THREE.HemisphereLight(0xffffff,0x998877,.55));const k=new THREE.DirectionalLight(0xffffff,2.3);k.position.set(-500,800,900);S.add(k);
+const rl=new THREE.DirectionalLight(0xfff0e6,1.0);rl.position.set(700,-200,500);S.add(rl);
+R.render(S,C);window.READY=1;
+</script>

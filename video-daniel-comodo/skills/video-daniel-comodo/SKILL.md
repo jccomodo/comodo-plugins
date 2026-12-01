@@ -1,6 +1,6 @@
 ---
 name: video-daniel-comodo
-description: Gera vídeos com o clone de IA do Daniel (Cômodo) em duas orientações (horizontal 16:9 para YouTube, vertical 9:16 para Reels/Shorts) e quatro estilos de edição — A padrão Cômodo, B cartões de vidro, C tela dividida (animações em cima, Daniel embaixo, legenda em pílula laranja) e D motion art (só voz + animação, sem vídeo do clone e sem HeyGen). A tela dividida pode entrar só em alguns momentos de um vídeo A ou B. Narração com a voz dele na ElevenLabs (sempre a voz DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS, só no formato REELS), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", primeira vez, "instalar", "começar", "vídeo de teste", "o clone já está funcionando?", mesmo sem dizer "skill".
+description: Gera vídeos com o clone de IA do Daniel (Cômodo) em duas orientações (horizontal 16:9 para YouTube, vertical 9:16 para Reels/Shorts) e quatro estilos de edição — A padrão Cômodo, B cartões de vidro, C tela dividida (animações em cima, Daniel embaixo, legenda em pílula laranja) e D motion art (só voz + animação, sem vídeo do clone e sem HeyGen). A tela dividida pode entrar só em alguns momentos de um vídeo A ou B. Também faz o post orgânico estilo B com ícones, a capa 3D, o final em ciclo, troca de áudio sem refazer o vídeo e os ajustes pedidos no ClickUp. Narração com a voz dele na ElevenLabs (sempre a voz DAN), vídeo na HeyGen com Avatar 6 Turbo, edição de anúncio (ADS, só no formato REELS), censura de palavrão (pi + tarja na boca), refazer uma edição pronta com voz nova, troca de frases soltas sem regravar tudo e entrega do MP4. Usar sempre que alguém da Cômodo pedir "um vídeo do Daniel", "gerar com o clone", "narrar com a voz do Daniel", "versão vertical", "tela dividida", "método C", "formato A/B/C", vídeos de YouTube de 5 min dos ebooks, Shorts/Reels do clone ou vídeos curtos (avisos, testes do avatar), anúncios/ADS com o clone ("editar o anúncio", "REELS"), "rodar o fluxo do clone no ClickUp", "testar outra voz", "refazer com a voz nova", "censurar/bipar o palavrão", primeira vez, "instalar", "começar", "vídeo de teste", "o clone já está funcionando?", mesmo sem dizer "skill".
 ---
 
 # Vídeos do clone do Daniel (ElevenLabs + HeyGen)
@@ -99,6 +99,10 @@ Voz nova: crie a linha vazia `ELEVENLABS_VOICE_<NOME>=` no `.env`, abra o arquiv
   - Frase que ficou forçada/exagerada: regravar só ela com `--stability 0.5 --style 0`.
 - Mandar o áudio para a pessoa ouvir. Gerar uma variação por vez; apagar as descartadas quando ela escolher.
 - O mesmo áudio serve para horizontal, vertical e todos os estilos (A, B, C, D): narra uma vez só.
+- **Pronúncia e fonética (regras do time, 01/12/2026).** Palavra em inglês ou nome que a voz erra: escreva a grafia fonética **só no `roteiro_audio.txt`** (o roteiro que aparece na tela continua com a grafia certa). Se não souber a grafia, gere 3 ou 4 frases curtas com variações (≈ 90 caracteres cada), mande para a pessoa escolher e só então refaça o áudio inteiro. Aprovado: **"Social Selling" = "Sôushal Sélin"** e "Comenta social" = "Comenta Sôushal" (o "souciau" da IA foi reprovado). Números por extenso no áudio e com o gênero certo ("seiscentas e cinquenta oportunidades").
+- **Nunca emende palavras soltas** para corrigir pronúncia ou final: o corte aparece ("ficou horrível", 3 vezes). Corrigiu a grafia → **regrave a narração inteira** e peça a aprovação de novo. Emenda (`emendar.py`) só para trocar uma frase inteira no meio, e com `--antes/--depois` ≥ 0.02 (0.0 gera um arquivo de GB).
+- **Final em ciclo (Reels em loop).** A última frase tem que soar como se continuasse: gere o áudio com o começo do roteiro repetido depois da última frase, sem ponto, e corte logo após a última palavra com `python scripts/fim_ciclo.py NARRACAO.mp3 --ate surgiram --saida narracao_ciclo.mp3` (gera também o teste fim+começo). Mande esse teste junto para a aprovação.
+- **MP3 mandado pela pessoa** vale como áudio aprovado: confira a duração, não regrave na ElevenLabs e, se o vídeo já existir, use a seção 12 (não refaça o vídeo todo).
 
 ## 3. Trocar uma frase sem regravar tudo
 1. Tempo de cada palavra: `python scripts/transcrever.py narracao.mp3`.
@@ -116,7 +120,8 @@ Sempre **Avatar 6 Turbo** (20 créditos/min ≈ 7 créditos a cada 20 s). Avatar
 | Orientação | avatarId (look) | reference_look_id | aspectRatio |
 |---|---|---|---|
 | Horizontal — Podcast Horizontal | `28c10c546533472ca3da7ed6446631ca` | `67cdf4fd28ed46a6819f7cebf3cdadd1` | `16:9` |
-| Vertical — Podcast Vertical | `bc28aa603072440397c832ec8b3a9c6a` | `67cdf4fd28ed46a6819f7cebf3cdadd1` | `9:16` |
+| Vertical — Podcast Vertical (Camisa Azul) | `bc28aa603072440397c832ec8b3a9c6a` | `67cdf4fd28ed46a6819f7cebf3cdadd1` | `9:16` |
+| Vertical — **Dan Vertical - Camisa Preto** (look novo, 01/12/2026, CMD153) | `f255e204651c414f8a5913b6da82baff` | `67cdf4fd28ed46a6819f7cebf3cdadd1` | `9:16` |
 | (antigo) cenário original "Daniel – 55" | `67cdf4fd28ed46a6819f7cebf3cdadd1` | (não precisa) | `16:9` |
 
 O `reference_look_id` (Daniel – 55) faz o clone mexer as mãos e o rosto como o Daniel de verdade. Nunca pedir 9:16 com o look horizontal (a HeyGen corta as laterais): vertical é sempre o look vertical.
@@ -244,6 +249,8 @@ Regras:
 - Pasta do Drive sem "CMD<número>" (ex.: "Ads Parceiros") não conta e não se mexe.
 - Número com decimal (CMD147.2, CMD192.v1.2) conta como o inteiro.
 - Tarefa Postagens com status `old` e número solto (ex.: "[CMD204] ... old") não conta.
+- **Drive (arquivos grandes):** o conector só sobe até 10 MB. Crie a pasta pelo conector (`create_file`, `mimeType` de pasta) e copie os arquivos pelo disco do Drive (no Windows, `G:\Drives compartilhados\...`; ':' e '?' somem do nome local). A nuvem leva de 1 a 3 minutos para mostrar os 100 MB: confirme com `search_files` pelo `parentId` antes de comentar o link. Entrega nova do mesmo post = copie por cima (mesmo arquivo, mesmo link), nunca pasta nova.
+- **Novo look do Daniel** (cenário/roupa): `references/PROMPT_LOOK.md`.
 
 ## 10. Tarefa que voltou com ajustes (status `ajustes - edição`)
 Vale para as postagens e anúncios que o fluxo entregou e a pessoa do time devolveu. Comando: "veja os comentários do ClickUp e cuide dos ajustes".
@@ -253,11 +260,44 @@ Vale para as postagens e anúncios que o fluxo entregou e a pessoa do time devol
    - **Pronúncia ou fala errada:** é áudio. Refaça a narração (grafia fonética no `roteiro_audio.txt`, ex.: "souciau Sélin"; o roteiro exibido na tela continua com a grafia certa) e **pare para a pessoa aprovar o áudio**. Se ela mandar o MP3 pronto, use esse arquivo. Áudio novo = vídeo novo na HeyGen (≈ 20 créditos/min, diga o custo) e `anuncio.py reaproveitar EDIT_ANTIGO VIDEO_NOVO PASTA_NOVA/edit` para reaplicar a edição pelo `tmap.json`. No `build_post_b.py` os tempos escritos à mão passam por `M()` (já vem assim no modelo).
    - **Ritmo ("lento", "rápido"):** acelere o vídeo montado inteiro, imagem e áudio juntos: `ffmpeg -i saida_POST.mp4 -filter_complex "[0:v]setpts=PTS/1.15,fps=30[v];[0:a]atempo=1.15[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k saida_1.15x.mp4`. Acelerar **depois** de montar mantém a sincronia da legenda e dos cartões.
    - **Capa:** refaça só a capa (`capa.html` + `gerar.py`); varie o fundo em relação à capa anterior.
-3. **Conferir** o trecho alterado em quadros (e o resto por amostragem); rodar o validador se o ajuste mexeu em muitos quadros.
+3. **Conferir** o trecho alterado em quadros (no estilo B o validador olha: texto cobrindo rosto/mãos, cartão vazio esperando a fala, texto vazando do cartão, balão sem rabinho, trecho > 7 s sem animação, Seguir pequeno ou fora do meio, final que não emenda no começo) (e o resto por amostragem); rodar o validador se o ajuste mexeu em muitos quadros.
 4. **Entregar**: copie o novo `CMDxxx.mp4` (ou a capa) para a **mesma pasta do Drive**, mantendo o nome (o mesmo link continua valendo; não crie pasta nova nem apague a antiga). Guarde a versão anterior só no computador (`CMDxxx_anterior.mp4`).
 5. **ClickUp:** só depois da aprovação da pessoa, `clickup_create_task_comment` com `[clone-ia]` dizendo o que foi corrigido e os links, e `clickup_update_task` para `validação - arte` (postagem) ou `validação - edição` (anúncio). Não responda por cima dos comentários dela.
 
 Vídeo com áudio pronto enviado pela pessoa (MP3 próprio): vale como áudio aprovado. Confira a duração, suba para a HeyGen (passo 4) e siga; não regrave na ElevenLabs.
+
+## 11. Post/Reel orgânico no estilo B: passo a passo (cartões de vidro com ícones)
+Foi feito à mão nos CMD149, 150 e 153; o que ficou padrão está abaixo. O motor está em `anuncio/modelo`. Por post só mudam dois arquivos: `overlay_mods.js` (o que aparece e quando) e `post.json` (sons, palavras que a copy já mostra, entrada do Seguir).
+1. `python anuncio/anuncio.py novo VIDEO_VERTICAL.mp4 PASTA/edit` copia o motor (inclui `build_post_b.py`, a pasta `seguir/`, `overlay_mods_post_exemplo.js` e `post_exemplo.json`) e transcreve.
+2. Corrija o `palavras.json`: números que o Whisper escreve em dígito ("4" → "quatro", "5" → "cinco", "1135" → "1.135"), "Cômodo", e confira "Social Selling".
+3. `cp overlay_mods_post_exemplo.js overlay_mods.js` e reescreva as cenas pela fala; crie o `post.json` (modelo em `post_exemplo.json`): `kinw` (tempos das palavras que a copy grande já mostra, a legenda pula essas), `pops` (entrada de ícone/cartão), `whoosh` (entrada de copy/cartão), `seg_t` (quando entra o Seguir), `seguir_largura/x/y`. **Todos os tempos no tempo do vídeo ANTIGO**; num vídeo reaproveitado o `tmap.json` converte sozinho.
+4. `python anuncio.py overlay PASTA/edit` (monta o `overlay.html`; a duração das molas já sai da fala: antes ela era fixa em 68,5 s e cartões depois disso **nunca apareciam**).
+5. Prévia: `python rpB.py test T1,T2,...` (agora aplica o mapa de tempo, como o render). Confira a folha antes de renderizar.
+6. Render dos quadros em paralelo, 4 faixas por camada (quadro = segundos × 30), `content` e `mask`: `python rpB.py frames content INI FIM` (não use `anuncio.py frames` no Windows: falha ao apagar a pasta). Se faltar quadro, renderize só o intervalo que falta. Depois monte com o `args_STORY.json` (ffmpeg) e copie `saida_POST.mp4` para `CMDxxx.mp4`.
+7. Validador **uma vez**, corrija o que for GRAVE/MÉDIO **uma vez**, sem revalidar em loop.
+
+**Regras de layout (cliente, 01/12/2026): as animações correm no MEIO da tela, grandes.**
+- Cartões de vidro **x140–920 (centro ≈ 530), y980–1340**; copy animada centrada em x540, largura 700, base y1360; legenda base y1482. O Daniel fica em tela cheia e as mãos/cabeça não podem ser cobertas por texto solto ("usa" cobrindo o queixo foi GRAVE).
+- **Muito ícone e cartão, pouco texto solto.** Cada ideia da fala vira um cartão de ícones em fluxo (ícone → ícone → ícone, com setas e rótulo curto) ou um cartão de número. Copy grande só para o gancho, o "SÓ" de destaque e os termos-chave. Nenhum trecho > ~7 s sem animação.
+- Ícones prontos em `overlay_mods_post_exemplo.js` (função `flow(id, ta, tb, itens, tempos_das_setas)`): loja, calendário, Instagram, moeda, moeda riscada, gráfico, usuário(s), megafone, documento/boleto, coração, estrela, check. Rótulo curto (1–2 palavras; senão sobrepõe).
+- Mensagem de direct = balão com rabinho e linhas com check que entram com a fala; nunca uma caixa branca vazia esperando a mensagem.
+- Botão **Seguir** da Cômodo no fim, **grande (860 px) e no meio** (x110, y1090), sem ser falado, com fade de saída; ≥ 2,5 s na tela quando a fala deixar.
+- **Final em ciclo:** o vídeo termina exatamente na última palavra (sem silêncio sobrando) e o áudio tem fecho de ~60 ms; a última frase tem que emendar na primeira (ver "Final em ciclo" na seção 2). Sem cartão de abertura repetindo a pergunta.
+- Ritmo: se pedirem "lento", acelere o vídeo montado inteiro (1.15x), não o áudio sozinho.
+
+## 12. Trocar o áudio sem refazer o vídeo todo
+Quando a pessoa manda um MP3 novo (outra gravação) ou o áudio muda pouco:
+1. Não gaste ~20 créditos/min no vídeo inteiro. `python scripts/warp_video.py VIDEO_ANTIGO.mp4 PALAVRAS_ANTIGO.json AUDIO_NOVO.mp3 --corte T --pasta SAIDA` alinha as palavras e reajusta a velocidade do vídeo antigo até `T` (fatores 0,9 a 1,1). `T` = uma pausa entre frases perto do fim (veja com `transcrever.py`).
+2. Gere na HeyGen **só o trecho final** (`final_trecho.mp3`, ~7 s, ≈ 2 créditos, mesmo look) e junte com o comando que o script imprime; o áudio é o novo inteiro.
+3. `anuncio.py reaproveitar EDIT_ANTIGO VIDEO_NOVO PASTA_NOVA/edit`, ajuste o `post.json` se precisar e renderize. Menos de ~85% das palavras casando = o texto mudou: use o vídeo novo inteiro.
+4. Se o áudio mudou só no final (ex.: pronúncia ou ciclo), o mesmo método vale: refaça só o trecho final.
+
+## 13. Capa do Reel/post (Tusker Grotesk, 1080×1920)
+`python capa/gerar_capa.py capa.json` (modelo e regras no topo do script). Título em caixa alta, linhas **justificadas pela tinta** (mesma largura e mesmas bordas), bloco **centralizado** na vertical e na horizontal, destaque numa linha (ex.: o "650" gigante), última linha ou palavra-chave em cor de destaque.
+- **Dois elementos 3D** (três.js no computador, sem IA de imagem): `capa/three3d/run3d.py balao_msg.html balao_msg.png` (também `heart`, `loja`, `album`, `popup`), em cantos opostos e sem tocar o texto. Vetor simples improvisado fica feio: só 3D.
+- **Fundo diferente da capa anterior**: laranja, escuro e claro em rodízio (CMD148 laranja, 149 escuro, 150 claro, 153 laranja). Objetos vermelhos não funcionam em fundo laranja (use brancos).
+- Nunca a tag "Case", sem aspas no título, texto compacto. O texto da capa vem da tarefa (campo "Texto na capa").
+- A fonte Tusker Grotesk não vai no repositório público: o `.ttf` fica em `capa/fonts/` (peça ao João).
 
 ## O que não fazer (já reprovado)
 - Fundo verde/chroma para recortar o Daniel. Cenário novo = look feito na HeyGen (Look Studio), nunca recorte.

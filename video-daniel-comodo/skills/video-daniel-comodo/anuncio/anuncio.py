@@ -32,6 +32,10 @@ def transcrever(video, pasta):
 def overlay(pasta):
     mods = os.path.join(pasta, "overlay_mods.js")
     html = "".join(open(os.path.join(pasta, f), encoding="utf-8-sig").read() for f in ("overlay_head.html", "overlay_mods.js", "overlay_tail.html"))
+    pj = os.path.join(pasta, "palavras.json")
+    if os.path.exists(pj):   # horizonte das molas = fim da fala + folga (sem isso, cartões depois de ~68 s nunca aparecem)
+        fim = max(w["e"] for s in json.load(open(pj, encoding="utf-8-sig")) for w in s["words"])
+        html = re.sub(r"T1=[0-9.]+,SR=", "T1=%.1f,SR=" % (fim + 3), html, count=1)
     open(os.path.join(pasta, "overlay.html"), "w", encoding="utf-8").write(html); print("overlay.html ok")
 
 def copiar_base(pasta, video, de=None):
@@ -40,6 +44,9 @@ def copiar_base(pasta, video, de=None):
     if os.path.isdir(os.path.join(pasta, "fonts")): shutil.rmtree(os.path.join(pasta, "fonts"))
     shutil.copytree(os.path.join(MOD, "fonts"), os.path.join(pasta, "fonts"))
     shutil.copy(video, os.path.join(pasta, "src.mp4"))
+    if os.path.isdir(os.path.join(MOD, "seguir")) and not os.path.isdir(os.path.join(pasta, "seguir")): shutil.copytree(os.path.join(MOD, "seguir"), os.path.join(pasta, "seguir"))
+    for f in ("overlay_mods_post_exemplo.js", "post_exemplo.json"):
+        if os.path.exists(os.path.join(MOD, f)): shutil.copy(os.path.join(MOD, f), pasta)
 
 def cmd_novo(a):
     copiar_base(a.pasta, a.video)

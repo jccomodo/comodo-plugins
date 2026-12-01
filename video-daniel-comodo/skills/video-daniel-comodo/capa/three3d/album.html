@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(1400,1400);R.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(R),.04).texture;
+const C=new THREE.OrthographicCamera(-560,560,560,-560,1,4000);C.position.set(0,0,1600);C.lookAt(0,0,0);
+const wh=new THREE.MeshPhysicalMaterial({color:0xF6F4F0,roughness:.45,clearcoat:.7,clearcoatRoughness:.3,envMapIntensity:.55});
+const red=new THREE.MeshPhysicalMaterial({color:0xFF3B1E,roughness:.38,clearcoat:1,clearcoatRoughness:.15,envMapIntensity:.5});
+const dk=new THREE.MeshPhysicalMaterial({color:0x211A16,roughness:.5,clearcoat:.5,envMapIntensity:.4});
+const RB=(w,h,d,r,m,x,y,z)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,6,r),m);o.position.set(x,y,z);return o};
+const g=new THREE.Group();
+g.add(RB(500,380,90,22,wh,6,-4,-6));                 // miolo (páginas)
+g.add(RB(520,400,34,18,dk,0,0,-44));                 // contracapa
+g.add(RB(520,400,34,18,red,0,0,40));                 // capa vermelha
+g.add(RB(40,400,100,14,dk,-262,0,0));                // lombada
+// foto na capa: moldura branca + cena (céu e montanhas) desenhada
+const c=document.createElement('canvas');c.width=660;c.height=500;const x=c.getContext('2d');
+const gr=x.createLinearGradient(0,0,0,500);gr.addColorStop(0,'#FFD9C7');gr.addColorStop(1,'#FFF1E8');x.fillStyle=gr;x.fillRect(0,0,660,500);
+x.fillStyle='#FF3B1E';x.beginPath();x.arc(480,150,62,0,7);x.fill();
+x.fillStyle='#3A312B';x.beginPath();x.moveTo(0,500);x.lineTo(0,330);x.lineTo(170,190);x.lineTo(310,340);x.lineTo(430,250);x.lineTo(660,430);x.lineTo(660,500);x.fill();
+x.fillStyle='#17110D';x.beginPath();x.moveTo(0,500);x.lineTo(0,420);x.lineTo(210,360);x.lineTo(420,430);x.lineTo(660,380);x.lineTo(660,500);x.fill();
+const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;
+g.add(RB(360,280,12,10,wh,10,6,66));
+const ph=new THREE.Mesh(new THREE.PlaneGeometry(330,250),new THREE.MeshStandardMaterial({map:tx,roughness:.5}));ph.position.set(10,6,73);g.add(ph);
+g.rotation.set(0.32,-0.50,0.10);S.add(g);
+S.add(new THREE.HemisphereLight(0xffffff,0x998877,.55));const k=new THREE.DirectionalLight(0xffffff,2.3);k.position.set(-500,800,900);S.add(k);
+const r=new THREE.DirectionalLight(0xfff0e6,1.0);r.position.set(700,-200,500);S.add(r);
+R.render(S,C);window.READY=1;
+</script>

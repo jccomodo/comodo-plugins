@@ -47,7 +47,7 @@ function kin(id,lines,ta,tb,extra,opt){opt=opt||{};const TW=opt.W||760,BOT=opt.b
     const nm=id+'_'+li+'_'+wi;P(nm,0,[[t0,1,.46,.72]]);items.push([sp,nm])})});
   const ex=extra?extra(root,L,bounds):null;
   return t=>{items.forEach(([sp,nm])=>{const k=g(nm,t);sp.style.opacity=cl(k*1.8);sp.style.transform=`translateY(${(1-Math.min(k,1))*38}px) scale(${lerp(.84,1,Math.min(k,1.07))})`;sp.style.filter=k<.98?`blur(${(1-cl(k))*10}px)`:'none'});if(ex)ex(t)}})}
-const CARD_X=90,CARD_W=900;
+let CARD_X=90,CARD_W=900;
 /* ---------- ícones SVG ---------- */
 const ICO={
  rocket:(c)=>`<path d="M50 6C69 22 73 50 65 74H35C27 50 31 22 50 6z" fill="${c}"/><circle cx="50" cy="38" r="9" fill="${OR}"/><path d="M36 56L18 78l18-5zM64 56l18 22-18-5z" fill="${c}"/>`,

@@ -10,12 +10,13 @@ Uso:
 - --antes / --depois: silêncio (s) colocado antes e depois da frase nova.
 - O volume da frase nova é igualado ao do trecho original (LUFS), com fades curtos nas emendas.
 """
-import argparse, os, re, subprocess, tempfile
+import sys, argparse, os, re, subprocess, tempfile
 
 p = argparse.ArgumentParser()
 p.add_argument("base"); p.add_argument("trecho"); p.add_argument("inicio", type=float); p.add_argument("fim", type=float)
 p.add_argument("saida"); p.add_argument("--antes", type=float, default=0.25); p.add_argument("--depois", type=float, default=0.25)
 a = p.parse_args()
+if a.antes < 0.02 or a.depois < 0.02: sys.exit("--antes e --depois precisam ser >= 0.02 (0.0 gera um arquivo gigante): use pelo menos 0.02")
 
 def lufs(args):
     r = subprocess.run(["ffmpeg", "-v", "info", *args, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)

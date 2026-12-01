@@ -16,8 +16,8 @@ with sync_playwright() as pw:
     if mode=="test":
         pg=page(br,False);pm=page(br,True)
         for i,t in enumerate([float(x) for x in sys.argv[2].split(",")]):
-            pg.evaluate("t=>window.render(t)",t);pg.screenshot(path=os.path.join(H,"v2c_%02d.png"%i),omit_background=True)
-            pm.evaluate("t=>window.render(t)",t);pm.screenshot(path=os.path.join(H,"v2m_%02d.png"%i),omit_background=True)
+            pg.evaluate("t=>window.render(t)",N(t));pg.screenshot(path=os.path.join(H,"v2c_%02d.png"%i),omit_background=True)
+            pm.evaluate("t=>window.render(t)",N(t));pm.screenshot(path=os.path.join(H,"v2m_%02d.png"%i),omit_background=True)
             subprocess.run(["ffmpeg","-y","-v","error","-ss",f"{t:.3f}","-i","src.mp4","-i","v2m_%02d.png"%i,"-i","v2c_%02d.png"%i,"-filter_complex","[0:v]split[a][b];[b]gblur=sigma=26:steps=2,eq=brightness=-0.05:saturation=1.08,format=rgba[bl];[1:v]format=rgba,alphaextract[mk];[bl][mk]alphamerge[pl];[a][pl]overlay[x];[x][2:v]overlay,scale=360:640","-frames:v","1","v2_%02d.png"%i],cwd=H)
     else:
         kind,a,b=sys.argv[2],int(sys.argv[3]),int(sys.argv[4])

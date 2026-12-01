@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(1400,1400);R.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(R),.04).texture;
+const C=new THREE.OrthographicCamera(-560,560,560,-560,1,4000);C.position.set(0,0,1600);C.lookAt(0,0,0);
+const wh=new THREE.MeshPhysicalMaterial({color:0xF6F4F0,roughness:.40,clearcoat:.9,clearcoatRoughness:.22,envMapIntensity:.6});
+const red=new THREE.MeshPhysicalMaterial({color:0xFF3B1E,roughness:.36,clearcoat:1,clearcoatRoughness:.15,envMapIntensity:.5});
+// coração (curvas) extrudado com bisel
+const s=new THREE.Shape();const k=15;
+s.moveTo(0,-14*k);
+s.bezierCurveTo(-4*k,-10*k,-17*k,-2*k,-17*k,7*k);
+s.bezierCurveTo(-17*k,15*k,-8*k,19*k,0,12*k);
+s.bezierCurveTo(8*k,19*k,17*k,15*k,17*k,7*k);
+s.bezierCurveTo(17*k,-2*k,4*k,-10*k,0,-14*k);
+const geo=new THREE.ExtrudeGeometry(s,{depth:60,bevelEnabled:true,bevelThickness:40,bevelSize:38,bevelSegments:14,curveSegments:48});geo.translate(0,0,-30);
+const g=new THREE.Group();g.add(new THREE.Mesh(geo,wh));
+// selo de notificação vermelho
+const b=new THREE.Mesh(new THREE.SphereGeometry(92,64,48),red);b.position.set(255,235,120);b.scale.z=.75;g.add(b);
+const t=new THREE.Mesh(new THREE.SphereGeometry(30,40,28),wh);t.position.set(255,235,196);t.scale.z=.6;g.add(t);
+g.rotation.set(-0.10,0.32,0.16);S.add(g);
+S.add(new THREE.HemisphereLight(0xffffff,0x998877,.55));const kl=new THREE.DirectionalLight(0xffffff,2.3);kl.position.set(-500,800,900);S.add(kl);
+const rl=new THREE.DirectionalLight(0xfff0e6,1.0);rl.position.set(700,-200,500);S.add(rl);
+R.render(S,C);window.READY=1;
+</script>

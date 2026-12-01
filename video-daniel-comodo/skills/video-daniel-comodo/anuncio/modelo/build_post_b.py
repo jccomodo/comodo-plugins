@@ -1,7 +1,7 @@
-"""CMD150 — Reel ORGÂNICO do clone do Daniel no estilo B (copy cinética + cartões de vidro) com a legenda corrida do time (Poppins SemiBold 59, base y1482).
-Zona segura do orgânico: x82-1016 (y254-859) e x82-874 até y1517. Sem pílula vermelha e sem CTA de anúncio.
-Base: CMD221 (legenda de ADS em pílula vermelha + escurecimento + bloco "clique no / botão / aqui embaixo").
-Acrescenta os dois zooms do padrão (×1,166 em torno do ponto fixo 0,53/0,46), trocando no início de frase."""
+"""Reel/post ORGÂNICO do clone do Daniel no estilo B (copy animada + cartões de vidro com ícones) com a legenda corrida do time (Poppins SemiBold 59, base y1482).
+Zona segura do orgânico: x82-1016 (y254-859) e x82-874 até y1517. Cartões em x140-920 / y980-1340, copy centrada com base y1360. Sem pílula vermelha e sem CTA de anúncio.
+O que muda por post fica em dois arquivos: overlay_mods.js (cartões e copy) e post.json (tempos de sons, palavras que a copy já mostra e entrada do Seguir).
+Post reaproveitado com voz/áudio novo: os tempos do post.json ficam no tempo ANTIGO; o tmap.json os converte (M)."""
 import json, re, os, sys, wave
 import numpy as np
 W = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, W)
@@ -46,7 +46,8 @@ def disp(i):
     return t
 
 KIN = [(999.0, 999.0)]
-KINW = [M(x) for x in [2.90,3.26,3.52,3.74, 11.10,11.42,11.80,12.12,12.28,12.68, 13.50,13.68,14.08,14.36,14.56, 34.04,34.66, 37.36,37.62, 39.08,39.38,39.54]]   # palavras que a copy grande já mostra (as outras ficam na legenda)
+CFG = json.load(open(os.path.join(W, "post.json"), encoding="utf-8")) if os.path.exists(os.path.join(W, "post.json")) else {}
+KINW = [M(x) for x in CFG.get("kinw", [])]   # palavras que a copy grande já mostra (a legenda pula essas)
 CTA_T = {}
 
 # ---------- legenda de ADS (pílula) — igual ao CMD221 ----------
@@ -142,7 +143,7 @@ bounds = [0.0] + flips + [DUR]
 SW, SHH = 2 * round(1080 * ZOOM_T / 2), 2 * round(1920 * ZOOM_T / 2)
 XC, YC = round(CXF * 1080 * (ZOOM_T - 1)), round(CYF * 1920 * (ZOOM_T - 1))
 
-SEG_T = M(45.62)    # botão Seguir -> Seguindo (entra aqui)
+SEG_T = M(CFG["seg_t"]) if "seg_t" in CFG else round(DUR - 2.6, 2)    # botão Seguir -> Seguindo (entra aqui, fica até o fim)
 # ---------- sfx ----------
 SR = 44100; sfx = np.zeros(int(SR * (DUR + 1)), np.float32); rng = np.random.default_rng(21)
 def add(tt, y, gn=1.0):
@@ -157,8 +158,8 @@ def thud(d=.28):
 def pop(d=.12):
     n = int(SR * d); tt = np.arange(n) / SR; f = 520 * np.exp(-tt * 30) + 200; return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 28)
 # >>> DO POST <<< sons: pop nos números/ícones, whoosh nas entradas de copy/cartão
-for c in [M(x) for x in [5.64,6.96,8.30,9.14,9.90,17.42,19.90,21.24,23.12,26.18,28.56,31.40,43.54,43.82]]: add(c - 0.04, pop(), 0.24)
-for c in [M(x) for x in [2.84,5.40,7.88,11.06,13.44,17.30,25.96,33.98,37.30,39.02,43.46]]: add(max(c - 0.05, 0), whoosh(0.28), 0.22)
+for c in [M(x) for x in CFG.get("pops", [])]: add(c - 0.04, pop(), 0.24)
+for c in [M(x) for x in CFG.get("whoosh", [])]: add(max(c - 0.05, 0), whoosh(0.28), 0.22)
 add(SEG_T + 1.7, pop(), 0.30)   # clique no "Seguir"
 with wave.open(os.path.join(W, "sfx.wav"), "wb") as w_: w_.setnchannels(1); w_.setsampwidth(2); w_.setframerate(SR); w_.writeframes((np.clip(sfx, -1, 1) * 32767).astype(np.int16).tobytes())
 
@@ -175,7 +176,7 @@ def tarja_filtro():   # tarja preta seguindo a boca (censura.json["boca"]: caixa
     return ",".join(f) or "null"
 
 # ---------- filtro ----------
-SEG_T = M(45.62)    # botão Seguir -> Seguindo (card pequeno com mouse), canto inferior esquerdo, até o fim
+SEG_T = M(CFG["seg_t"]) if "seg_t" in CFG else round(DUR - 2.6, 2)    # botão Seguir -> Seguindo (entra aqui, fica até o fim)
 g = ["[0:v]fps=30,setsar=1,tpad=stop_mode=clone:stop_duration=1.2,split=%d%s" % (len(bounds) - 1, "".join("[s%d]" % k for k in range(len(bounds) - 1)))]
 for k in range(len(bounds) - 1):
     a, b = bounds[k], bounds[k + 1]; tight = (k % 2 == 1) and b <= KIN[-1][0] + 0.5
@@ -191,8 +192,8 @@ g.append("[2:v]format=rgba,setpts=PTS-STARTPTS[ic]")
 g.append("[mp][ic]overlay=0:0:eof_action=pass:format=auto[mi]")
 g.append("[mi]%s[mc]" % tarja_filtro())
 g.append("[mc]null[m3]")
-g.append("[4:v]format=rgba,scale=640:-1,fade=t=out:st=%.2f:d=0.3:alpha=1,setpts=PTS-STARTPTS+%.2f/TB[sg]" % (DUR - SEG_T - 0.3, SEG_T))
-g.append("[m3][sg]overlay=100:1130:eof_action=pass:enable='gte(t,%.2f)':format=auto[m4]" % SEG_T)
+g.append("[4:v]format=rgba,scale=%d:-1,fade=t=out:st=%.2f:d=0.3:alpha=1,setpts=PTS-STARTPTS+%.2f/TB[sg]" % (CFG.get("seguir_largura", 860), DUR - SEG_T - 0.3, SEG_T))
+g.append("[m3][sg]overlay=%d:%d:eof_action=pass:enable='gte(t,%.2f)':format=auto[m4]" % (CFG.get("seguir_x", 110), CFG.get("seguir_y", 1090), SEG_T))
 g.append("[m4]format=yuv420p,ass=legendas_STORY.ass:fontsdir=fonts[v]")
 if CENS:   # censura de TV: voz zerada + pi de 1 kHz no mesmo volume da fala
     g.append("[0:a]volume=0:enable='between(t,%.3f,%.3f)',apad=pad_dur=1.2,loudnorm=I=-19.5:TP=-1.5:LRA=7[voz]" % (CENS["a"], CENS["b"]))
